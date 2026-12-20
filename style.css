@@ -716,8 +716,24 @@ a { color: inherit; }
 
 @media (max-width: 600px) {
     #intro {
+        position: relative;
         overflow: hidden;
-        clip-path: ellipse(72% 100% at 50% 0%);
+    }
+
+    #intro::after {
+        content: "";
+        position: absolute;
+        left: -15%;
+        right: -15%;
+        bottom: -70px;
+        height: 130px;
+        background: var(--color-white);
+        border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        pointer-events: none;
+        z-index: 2;
+    }
+    .scroll-down {
+        z-index: 5;
     }
     .side-nav { display: none; }
     .lang-toggle { top: 12px; right: 12px; font-size: 0.8rem; }
