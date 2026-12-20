@@ -9,10 +9,9 @@
    6. Welcome
    7. Schedule
    8. RSVP
-   9. Gifts
-   10. Footer
-   11. Language toggle & banner
-   12. Responsive & accessibility
+   9. Footer
+   10. Language toggle & banner
+   11. Responsive & accessibility
    ========================================================================== */
 
 :root {
@@ -98,6 +97,7 @@ a { color: inherit; }
 
 /* Hero / intro
    Phone and tablet: the photo fills the hero and is washed out behind the text. */
+/* Hero / intro */
 #intro {
     position: relative;
     display: flex;
@@ -109,8 +109,6 @@ a { color: inherit; }
     isolation: isolate;
     background: url("img/hero.jpg") 25% 80% / cover no-repeat, #fbf3ec;
 }
-
-/* Fade into the next section, plus a soft white wash behind the text */
 #intro::after {
     content: "";
     position: absolute;
@@ -119,12 +117,12 @@ a { color: inherit; }
     pointer-events: none;
     background:
         linear-gradient(to bottom,
-            rgba(255, 255, 255, 0) 55%,
-            rgba(255, 255, 255, 0.9) 85%,
+            rgba(255, 255, 255, 0) 58%,
+            rgba(255, 255, 255, 0.92) 88%,
             #fff 100%),
-        radial-gradient(ellipse 90% 62% at 50% 52%,
-            rgba(255, 255, 255, 0.8),
-            rgba(255, 255, 255, 0.4) 60%,
+        radial-gradient(ellipse 76% 52% at 50% 50%,
+            rgba(255, 255, 255, 0.62),
+            rgba(255, 255, 255, 0.22) 65%,
             rgba(255, 255, 255, 0) 100%);
 }
 
@@ -134,12 +132,53 @@ a { color: inherit; }
     min-width: 0;
     flex-direction: column;
     align-items: center;
-    padding: 48px 20px 96px;
-    color: #000;
+    padding: 48px 20px 104px;
+    color: var(--color-ink);
     text-align: center;
-    /* White glow keeps text crisp over the flowers */
-    text-shadow: 0 0 14px rgba(255, 255, 255, 0.9),
-                 0 0 4px rgba(255, 255, 255, 0.7);
+    text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75);
+}
+
+.hero-title {
+    width: 100%;
+    max-width: min(46rem, 15ch);
+    margin: 0;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: clamp(44px, 6vw, 72px);
+    font-weight: 400;
+    line-height: 1.04;
+    text-wrap: balance;
+}
+
+.hero-divider {
+    width: 100%;
+    max-width: 260px;
+    gap: 14px;
+    margin: 28px 0;
+}
+
+.hero-divider span {
+    background: rgba(28, 25, 23, 0.45);
+}
+
+.countdown {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 18px;
+    padding: 6px 18px;
+    border: 1px solid rgba(28, 25, 23, 0.35);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(4px);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-shadow: none;
+}
+
+.scroll-down {
+    bottom: 42px;
 }
 
 .hero-top {
@@ -567,59 +606,6 @@ a { color: inherit; }
 .rsvp-feedback.is-error { color: #b91c1c; }
 .rsvp-feedback a { color: var(--color-ink); text-decoration: underline; }
 
-/* Gifts */
-#gifts {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: center;
-    padding: 80px 24px 100px;
-    background-color: var(--color-white);
-}
-
-.gifts-container {
-    display: flex;
-    width: 100%;
-    max-width: 840px;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.gifts-message {
-    width: 100%;
-    max-width: 800px;
-    margin: 0 0 48px;
-    color: var(--color-text);
-    font-size: clamp(16px, 2vw, 20px);
-    line-height: 1.75;
-}
-
-.gifts-card {
-    width: 100%;
-    padding: 20px 20px 24px;
-    background-color: var(--color-white);
-    border: 1px solid #f3efeb;
-    border-radius: 20px;
-    box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04), var(--shadow-card);
-}
-
-.gifts-empty {
-    display: flex;
-    min-height: 250px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    padding: 32px 16px;
-    border: 1px dashed var(--color-border);
-    border-radius: 14px;
-}
-
-.gifts-empty-icon { font-size: 48px; line-height: 1; }
-.gifts-empty-title { margin: 0; color: var(--color-ink); font-size: 18px; font-weight: 600; }
-.gifts-note { margin: 36px 0 0; color: var(--color-muted); font-size: 14px; }
-
 /* Footer */
 .site-footer {
     width: 100%;
@@ -787,4 +773,57 @@ a:focus-visible, button:focus-visible, select:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.site-footer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: clamp(190px, 22vw, 320px);
+    padding: clamp(48px, 8vw, 96px) 24px clamp(56px, 9vw, 112px);
+    background-color: var(--color-white);
+    overflow: hidden;
+    isolation: isolate;
+    text-align: center;
+}
+
+.footer-wave {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+}
+
+.footer-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    max-width: var(--content-width);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    /* Nudges the text slightly down into the bowl of the wave */
+    transform: translateY(clamp(8px, 2vw, 24px));
+}
+
+.footer-title {
+    margin: 0;
+    color: #000;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 4vw, 40px);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.footer-names {
+    margin: clamp(6px, 1.2vw, 12px) 0 0;
+    color: var(--color-muted);
+    font-size: clamp(14px, 2vw, 18px);
+    font-style: italic;
 }

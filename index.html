@@ -48,7 +48,6 @@
         <a href="#welcome" class="active" data-i18n="welcomeHeading">Welcome</a>
         <a href="#schedule" data-i18n="scheduleHeading">Schedule &amp; Locations</a>
         <a href="#rsvp" data-i18n="rsvpHeading">RSVP</a>
-        <a href="#gifts" data-i18n="giftsHeading">Gifts</a>
     </nav>
 
     <main>
@@ -256,47 +255,19 @@
             </div>
         </section>
 
-
-        <!-- ==================== GIFTS ==================== -->
-        <section id="gifts" class="gifts-section">
-            <div class="gifts-container">
-
-                <h2 class="section-title" data-i18n="giftsHeading">Gifts</h2>
-
-                <div class="heart-divider" aria-hidden="true">
-                    <span></span>
-                    <svg class="divider-heart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <use href="#icon-heart"/>
-                    </svg>
-                    <span></span>
-                </div>
-
-                <p class="gifts-message" data-i18n="giftsBody">
-                    Want to give us a gift? Just pick something from our gift list and reserve it – that way nothing gets bought twice.
-                </p>
-
-                <div class="gifts-card">
-                    <div class="gifts-empty">
-                        <span class="gifts-empty-icon" aria-hidden="true">🎁</span>
-                        <p class="gifts-empty-title" data-i18n="noWishes">No wishes yet</p>
-                    </div>
-
-                    <p class="gifts-note" data-i18n="giftsNote">Links may contain affiliate links.</p>
-                </div>
-
-            </div>
-        </section>
-
     </main>
-
 
     <!-- ==================== FOOTER ==================== -->
     <footer class="site-footer">
-        <div class="footer-container">
-            <p class="footer-title" data-i18n="signOff">We can’t wait to see you!</p>
-            <p class="footer-names" data-i18n="names">Paul &amp; Rakshya</p>
-        </div>
-    </footer>
+    <svg class="footer-wave" viewBox="0 0 1440 236" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#faf7f3" d="M0 12C300 0 520 20 760 12C1000 4 1200 16 1440 8V236H0Z"/>
+        <path fill="#f4ece2" d="M0 24C266 24 454 236 720 236C986 236 1174 24 1440 24V236H0Z"/>
+    </svg>
+    <div class="footer-container">
+        <p class="footer-title" data-i18n="signOff">We can’t wait to see you!</p>
+        <p class="footer-names" data-i18n="names">Paul &amp; Rakshya</p>
+    </div>
+</footer>
 
     <script>
         const TRANSLATIONS = {
@@ -333,10 +304,6 @@
                 mealVegetarian: "Vegetarian",
                 mealVegan: "Vegan",
                 submitBtn: "Submit",
-                giftsHeading: "Gifts",
-                giftsBody: "Want to give us a gift? Just pick something from our gift list and reserve it – that way nothing gets bought twice.",
-                noWishes: "No wishes yet",
-                giftsNote: "Links may contain affiliate links.",
                 signOff: "We can’t wait to see you!",
                 names: "Paul & Rakshya"
             },
@@ -373,10 +340,6 @@
                 mealVegetarian: "Vegetarisch",
                 mealVegan: "Vegan",
                 submitBtn: "Absenden",
-                giftsHeading: "Geschenke",
-                giftsBody: "Ihr möchtet uns etwas schenken? Sucht euch einfach etwas von unserer Wunschliste aus und reserviert es – so wird nichts doppelt gekauft.",
-                noWishes: "Noch keine Wünsche",
-                giftsNote: "Links können Affiliate-Links enthalten.",
                 signOff: "Wir freuen uns schon sehr auf euch!",
                 names: "Paul & Rakshya"
             }
