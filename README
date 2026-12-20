@@ -1,0 +1,217 @@
+# Wedding Invitation Website: Rakshya & Paul
+
+A one-page, bilingual (English / German) wedding invitation with an RSVP form.
+Plain HTML, CSS and JavaScript. There is no build step and no framework.
+
+- **Date:** Friday, January 15, 2027
+- **Venue:** Zeitlos am Proviant Magazin, Schillerstraße 11A, 55116 Mainz
+- **RSVP:** sent to your inbox through [Web3Forms](https://web3forms.com)
+- **Hosting:** [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) (static assets)
+
+---
+
+## 1. Project structure
+
+```
+.
+├── index.html      Page content, English/German texts (TRANSLATIONS object)
+├── style.css       All styling
+├── script.js       Side menu, RSVP form, countdown, settings (CONFIG)
+├── README.md
+└── img/
+    ├── hero.jpg    Intro background (flowers)
+    └── flw.png     Decorative flower beside the RSVP card
+```
+
+When you deploy to Cloudflare, put the site files (everything except
+`README.md`) in a folder called `public/`. See section 4.
+
+---
+
+## 2. Preview locally
+
+Opening `index.html` directly in a browser works for most things. To test the
+RSVP form, use a small local server instead:
+
+```bash
+npx serve .
+# or
+python3 -m http.server 8000
+```
+
+Then open the address it prints (for example `http://localhost:8000`).
+
+---
+
+## 3. Customise
+
+| What | Where |
+| --- | --- |
+| Names, date, venue, all page texts | `index.html`: the visible text **and** the `TRANSLATIONS` object (`en` and `de`) near the bottom |
+| Countdown date | `script.js`: `CONFIG.weddingDate` (month is 0-based, so `0` = January) |
+| RSVP email and key | `script.js`: `CONFIG.hostEmail`, `CONFIG.accessKey` |
+| Colours and fonts | `style.css`: the `:root` block at the top |
+| Link-preview text and image | `index.html`: the `og:` meta tags in `<head>` |
+
+**Important:** text exists twice. The text inside the HTML tags is what shows
+before JavaScript runs, and the `TRANSLATIONS` object replaces it. Change both
+or the page will show the old text.
+
+---
+
+## 4. RSVP form with Web3Forms
+
+The form sends each answer to your email. There is no server or database to run.
+
+### Get your access key
+
+1. Go to <https://web3forms.com> and enter the email address that should receive the RSVPs.
+2. Verify the email. Your **access key** arrives in that inbox.
+3. Open `script.js` and set it:
+
+```js
+const CONFIG = {
+    hostEmail: "you@example.com",        // used by the "send via email" fallback
+    accessKey: "YOUR-ACCESS-KEY-HERE",   // from Web3Forms
+    formEndpoint: "https://api.web3forms.com/submit",
+    ...
+};
+```
+
+### Is the access key a secret?
+
+No. Web3Forms describes it as public by design, like an alias for your email
+address. Anyone who has it can send you emails, but they cannot read anything.
+`hostEmail` is also visible in the page source, so use an address you do not
+mind being found, or a dedicated wedding address.
+
+### Stop strangers from using your key (optional)
+
+Domain restriction lets the key work only from your website. At the time of
+writing, this is a **Web3Forms Pro** feature.
+
+1. In the Web3Forms dashboard, open your form's settings and add your domain
+   (for example `invitation.yourname.workers.dev`). Do not include `https://`.
+2. **Test everything first.** After restriction is on, the form will not work
+   locally, only on the listed domain.
+
+### What the form sends
+
+`name`, `attending`, `adult_guests`, `child_guests` and `meal_preference`,
+with a subject like `Wedding RSVP: Anna Muster (Attending)`. Replies and
+confirmation texts are shown in the language the guest has selected.
+
+### If sending fails
+
+The guest sees a message with a **"Click here to send via email"** link that
+opens their mail app with the answers pre-filled (to `CONFIG.hostEmail`).
+So nobody's RSVP is lost if the service is down.
+
+### Check before the invitations go out
+
+- Send a test RSVP "attending" **and** one "not attending", and confirm both arrive.
+- Check your spam folder the first time.
+- Look at the current plan limits on the Web3Forms pricing page, and make sure
+  the expected number of guests fits.
+
+---
+
+## 5. Deploy on Cloudflare
+
+The site is a set of static files, so it runs on Cloudflare Workers with
+static assets. You need a free [Cloudflare account](https://dash.cloudflare.com/sign-up)
+and [Node.js](https://nodejs.org) installed.
+
+### Option A: deploy from your computer (simplest)
+
+1. Put the site files in a folder named `public/`:
+
+   ```
+   my-wedding-site/
+   └── public/
+       ├── index.html
+       ├── style.css
+       ├── script.js
+       └── img/
+   ```
+
+2. In `my-wedding-site/`, log in once and deploy:
+
+   ```bash
+   npx wrangler login
+   npx wrangler deploy public
+   ```
+
+3. The first time, Wrangler asks you to confirm it is a static site and to
+   name the project. It then creates a `wrangler.jsonc` file for you. (This
+   needs Wrangler 4.24.4 or newer, which `npx` fetches automatically.)
+4. When it finishes it prints your address, which looks like
+   `https://<project-name>.<your-account>.workers.dev`.
+
+For every later update, run `npx wrangler deploy` again.
+
+If you prefer to write the config yourself, create `wrangler.jsonc` next to the
+`public/` folder:
+
+```jsonc
+{
+  "name": "wedding-invitation",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./public"
+  }
+}
+```
+
+Set `compatibility_date` to the day you set the project up.
+
+### Option B: deploy from GitHub
+
+1. Push the project (with `public/` and `wrangler.jsonc`) to a GitHub repository.
+2. In the Cloudflare dashboard, go to **Workers & Pages**, create a new
+   application and import the repository.
+3. Use `npx wrangler deploy` as the deploy command.
+4. From then on, every push to your main branch publishes automatically.
+
+Menu names in the dashboard change from time to time. If something is not where
+described, see Cloudflare's documentation for
+[Workers static assets](https://developers.cloudflare.com/workers/static-assets/).
+
+### Use your own domain (optional)
+
+Add your domain to Cloudflare, then attach it to the Worker in the Worker's
+settings (look for **Domains & Routes**). Afterwards:
+
+- Update `og:url` and `og:image` in `index.html` to the new address.
+- If you turned on Web3Forms domain restriction, add the new domain there too.
+
+### After deploying: quick checklist
+
+- [ ] Page loads and the hero image shows (check `img/hero.jpg` and `img/flw.png` exist in `public/img/`)
+- [ ] EN / DE toggle works and the choice is remembered
+- [ ] Countdown shows the right number of days
+- [ ] Test RSVP (yes and no) arrives in your inbox
+- [ ] Looks right on a phone and on a wide laptop screen
+- [ ] Share the link in WhatsApp to see the preview card
+- [ ] `og:url` and `og:image` point to your real address
+
+---
+
+## 6. Troubleshooting
+
+| Problem | Likely cause and fix |
+| --- | --- |
+| RSVP shows "Could not send automatically" | Wrong or missing `accessKey`, no internet, or domain restriction is on and you are testing from another address. Check the key in `script.js`. |
+| No emails arrive | Check spam. Confirm you verified the email address on Web3Forms. Make sure the key belongs to that address. |
+| Changes do not show after deploying | Hard refresh (Ctrl+F5 / Cmd+Shift+R), or open the page in a private window. Make sure you edited the copy inside `public/`. |
+| Text changed but old text appears | You edited the HTML text but not the `TRANSLATIONS` object (see section 3). |
+| Flowers or images are missing | File names are case-sensitive on the server. `img/hero.jpg` is not `img/Hero.jpg`. |
+| Preview image missing in WhatsApp | `og:image` must be a full `https://` address that loads publicly. Messaging apps cache previews, so a new link or a delay may be needed. |
+
+---
+
+## 7. Credits and links
+
+- Forms: [Web3Forms docs](https://docs.web3forms.com/)
+- Hosting: [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/)
+- Fonts: [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) and [Inter](https://fonts.google.com/specimen/Inter) via Google Fonts
