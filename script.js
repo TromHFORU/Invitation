@@ -2,7 +2,7 @@
 
 const CONFIG = {
     hostEmail: "romanthapa074@gmail.com",
-    accessKey: "a953da46-db2b-47b3-9e85-d3008883c9d4",
+    accessKey: "ef1d2207-a492-4e37-bf03-b4ea3d4ac246",
     formEndpoint: "https://api.web3forms.com/submit",
     siteName: "Wedding of Rakshya & Paul",
     weddingDate: new Date(2027, 0, 15),
