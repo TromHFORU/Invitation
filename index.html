@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#f24766">
 
     <!-- Link preview (WhatsApp, iMessage, social) -->
-     <meta property="og:url" content="https://invitation.romanthapa074.workers.dev/">
+    <meta property="og:url" content="https://invitation.romanthapa074.workers.dev/">
     <meta property="og:image" content="https://invitation.romanthapa074.workers.dev/img/hero.jpg">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Wedding of Rakshya &amp; Paul">
@@ -30,7 +30,7 @@
     </svg>
 
     <!-- Subtle top-right language toggle -->
-    <div class="lang-toggle" aria-label="Language switcher">
+    <div class="lang-toggle" role="group" aria-label="Language switcher">
         <button type="button" onclick="setLang('en')" id="btn-en" class="active">EN</button>
         <span aria-hidden="true">|</span>
         <button type="button" onclick="setLang('de')" id="btn-de">DE</button>
@@ -382,6 +382,16 @@
             }
         };
 
+        /* Some private-browsing modes block localStorage; fail quietly instead of breaking the page */
+        const safeStorage = {
+            get(key) {
+                try { return localStorage.getItem(key); } catch (e) { return null; }
+            },
+            set(key, value) {
+                try { localStorage.setItem(key, value); } catch (e) { /* storage unavailable */ }
+            }
+        };
+
         function setMeta(selector, value) {
             const el = document.querySelector(selector);
             if (el && value !== undefined) el.setAttribute("content", value);
@@ -408,7 +418,7 @@
 
             document.getElementById("btn-en")?.classList.toggle("active", target === "en");
             document.getElementById("btn-de")?.classList.toggle("active", target === "de");
-            localStorage.setItem("siteLang", target);
+            safeStorage.set("siteLang", target);
             dismissBanner();
             document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: target } }));
         }
@@ -419,7 +429,7 @@
         }
 
         (function initLang() {
-            const saved = localStorage.getItem("siteLang");
+            const saved = safeStorage.get("siteLang");
             if (saved && TRANSLATIONS[saved]) {
                 setLang(saved);
                 return;

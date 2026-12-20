@@ -55,7 +55,14 @@ const JS_MESSAGES = {
 };
 
 function t() {
-    const lang = document.documentElement.lang || localStorage.getItem("siteLang") || "en";
+    let saved = null;
+    try {
+        saved = localStorage.getItem("siteLang");
+    } catch (e) {
+        /* storage blocked (private mode): fall back to the page language */
+    }
+
+    const lang = document.documentElement.lang || saved || "en";
     return JS_MESSAGES[lang.toLowerCase().startsWith("de") ? "de" : "en"];
 }
 
