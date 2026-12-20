@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    1. Design tokens
    2. Base
-   3. Shared components (dividers, section titles)
+   3. Shared components
    4. Hero / intro
    5. Side navigation
    6. Welcome
@@ -11,19 +11,13 @@
    8. RSVP
    9. Gifts
    10. Footer
-   11. Responsive
-   12. Accessibility
-   ========================================================================== */
-
-
-/* ==========================================================================
-   1. DESIGN TOKENS
+   11. Language toggle & banner
+   12. Responsive & accessibility
    ========================================================================== */
 
 :root {
-    /* Colour */
     --color-accent: #f24766;
-    --color-accent-strong: #e11d48;   /* buttons: passes AA contrast with white text */
+    --color-accent-strong: #e11d48;
     --color-accent-dark: #be123c;
     --color-accent-soft: #fff1f2;
     --color-ink: #1c1917;
@@ -32,36 +26,21 @@
     --color-muted: #78716c;
     --color-line: #d6d3d1;
     --color-border: #e7e5e4;
-    --color-surface: #fafaf9;
     --color-white: #ffffff;
     --color-success: #15803d;
 
-    /* Typography */
     --font-serif: Georgia, "Times New Roman", serif;
     --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
     --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
                  "Helvetica Neue", Arial, sans-serif;
 
-    /* Layout */
     --content-width: 672px;
     --radius-sm: 8px;
-    --radius-lg: 16px;
     --shadow-card: 0 12px 32px rgba(28, 25, 23, 0.06);
-
-    /* Motion */
     --ease: 0.3s ease;
 }
 
-
-/* ==========================================================================
-   2. BASE
-   ========================================================================== */
-
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
     scroll-behavior: smooth;
@@ -75,32 +54,14 @@ body {
     font-family: var(--font-sans);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
 }
 
-section {
-    min-height: auto;
-}
+section { min-height: auto; }
+img, svg { max-width: 100%; }
+a { color: inherit; }
 
-img,
-svg {
-    max-width: 100%;
-}
-
-a {
-    color: inherit;
-}
-
-
-/* ==========================================================================
-   3. SHARED COMPONENTS
-   ========================================================================== */
-
-/* Section headings (one rule instead of four copies) */
-.welcome-title,
-.schedule-title,
-.rsvp-title,
-.gifts-title {
+/* Shared components */
+.section-title {
     margin: 0;
     color: var(--color-accent);
     font-family: var(--font-serif);
@@ -110,11 +71,7 @@ a {
     line-height: 1.2;
 }
 
-/* Hairline – heart – hairline divider */
-.welcome-divider,
-.schedule-divider,
-.gifts-divider,
-#rsvp .heart-divider {
+.heart-divider {
     display: grid;
     width: 100%;
     max-width: 180px;
@@ -124,20 +81,14 @@ a {
     margin: 24px auto 32px;
 }
 
-.welcome-divider span,
-.schedule-divider span,
-.gifts-divider span,
-#rsvp .heart-divider span {
+.heart-divider span {
     display: block;
     width: 100%;
     height: 1px;
     background-color: var(--color-line);
 }
 
-.welcome-heart,
-.schedule-heart,
-.rsvp-heart,
-.gifts-heart {
+.divider-heart {
     width: 12px;
     height: 12px;
     flex-shrink: 0;
@@ -145,11 +96,7 @@ a {
     fill: currentColor;
 }
 
-
-/* ==========================================================================
-   4. HERO / INTRO
-   ========================================================================== */
-
+/* Hero / intro */
 #intro {
     position: relative;
     display: flex;
@@ -157,7 +104,6 @@ a {
     min-height: 100svh;
     align-items: center;
     justify-content: center;
-    background-color: #fbf3ec;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
     background:
         linear-gradient(to bottom,
@@ -165,7 +111,7 @@ a {
             rgba(255, 255, 255, 0.9) 85%,
             #fff 100%),
         url("img/hero.jpg") 72% center / cover no-repeat,
-        #fbf3ec; /* cream fallback if the photo is missing */
+        #fbf3ec;
 }
 
 .hero-content {
@@ -177,7 +123,6 @@ a {
     padding: 48px 20px 96px;
     color: #000;
     text-align: center;
-    
 }
 
 .hero-top {
@@ -196,7 +141,6 @@ a {
     justify-content: center;
     border: 1px solid currentColor;
     border-radius: 50%;
-    color: #000;
     font-family: var(--font-display);
     font-size: 20px;
     letter-spacing: 0.08em;
@@ -241,23 +185,15 @@ a {
     font-weight: 400;
     line-height: 1.05;
     text-wrap: balance;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
 }
 
-.heart-divider {
-    display: grid;
-    width: 100%;
+.hero-divider {
     max-width: 42rem;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
     gap: 16px;
     margin: 32px 0;
 }
 
-.heart-divider span {
-    height: 1px;
-    background: #000;
-}
+.hero-divider span { background: #000; }
 
 .main-heart {
     width: 16px;
@@ -294,43 +230,31 @@ a {
     text-transform: uppercase;
 }
 
-.countdown:empty {
-    display: none;
-}
+.countdown:empty { display: none; }
 
-/* Scroll-down arrow */
 .scroll-down {
     position: absolute;
     bottom: 35px;
     left: 50%;
     z-index: 5;
-
     display: flex;
     width: 45px;
     height: 45px;
     align-items: center;
     justify-content: center;
-
     text-decoration: none;
     transform: translateX(-50%);
-
     animation: arrowFloat 2s ease-in-out infinite;
-    cursor: pointer;
 }
 
 .scroll-down span {
     display: block;
     width: 13px;
     height: 13px;
-
     border-right: 2px solid var(--color-ink);
     border-bottom: 2px solid var(--color-ink);
-
     transform: rotate(45deg);
-
-    transition:
-        border-color 0.3s ease,
-        transform 0.3s ease;
+    transition: border-color var(--ease), transform var(--ease);
 }
 
 .scroll-down:hover span {
@@ -339,45 +263,16 @@ a {
 }
 
 @keyframes arrowFloat {
-    0%, 100% {
-        opacity: 0.4;
-        transform: translate(-50%, 0);
-    }
-
-    50% {
-        opacity: 1;
-        transform: translate(-50%, 8px);
-    }
-}
-/* Initially hidden */
-.side-nav {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateX(25px);
-
-    transition:
-        opacity 0.8s ease,
-        transform 0.8s ease,
-        visibility 0.8s ease;
+    0%, 100% { opacity: 0.4; transform: translate(-50%, 0); }
+    50% { opacity: 1; transform: translate(-50%, 8px); }
 }
 
-/* Smoothly appear */
-.side-nav.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(0);
-}
-
-
-/* ==========================================================================
-   5. SIDE NAVIGATION
-   ========================================================================== */
-
+/* Side navigation */
 .side-nav {
     position: fixed;
     top: 50%;
     right: 30px;
-    z-index: 1000;
+    z-index: 900;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -385,8 +280,7 @@ a {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    /* Keeps vertical centring while it slides in horizontally */
-    transform: translate(12px, -50%);
+    transform: translate(25px, -50%);
     transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s ease;
 }
 
@@ -400,7 +294,6 @@ a {
 .side-nav a {
     color: #999;
     font-size: 15px;
-    font-weight: 400;
     text-decoration: none;
     transition: color var(--ease), transform var(--ease), font-size var(--ease);
 }
@@ -416,11 +309,7 @@ a {
     font-weight: 600;
 }
 
-
-/* ==========================================================================
-   6. WELCOME
-   ========================================================================== */
-
+/* Welcome */
 #welcome {
     display: flex;
     width: 100%;
@@ -447,28 +336,16 @@ a {
     color: var(--color-text);
     font-size: clamp(16px, 2vw, 20px);
     line-height: 1.8;
-    text-align: center;
 }
 
-.welcome-message + .welcome-message {
-    margin-top: 1.25em;
-}
+.welcome-message + .welcome-message { margin-top: 1.25em; }
 
-
-/* ==========================================================================
-   7. SCHEDULE
-   ========================================================================== */
-
-#schedule {
-    padding: 45px 24px 65px;
-    background: var(--color-white);
-    text-align: center;
-}
-
+/* Schedule */
 .schedule-section {
     width: 100%;
-    padding: 48px 16px;
+    padding: 48px 24px 65px;
     background-color: var(--color-white);
+    text-align: center;
 }
 
 .schedule-container {
@@ -476,35 +353,9 @@ a {
     margin: 0 auto;
 }
 
-.schedule-header {
-    margin-bottom: 32px;
-    text-align: center;
-}
-
-.schedule-title {
-    font-size: clamp(30px, 5vw, 36px);
-    font-weight: 400;
-}
-
-.schedule-divider {
-    margin: 24px auto 0;
-}
-
-.schedule-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.schedule-item {
-    text-align: center;
-}
-
-.schedule-details {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
+.schedule-header { margin-bottom: 32px; }
+.schedule-list { margin: 0; padding: 0; list-style: none; }
+.schedule-details { display: flex; flex-direction: column; align-items: center; }
 
 .schedule-location {
     position: relative;
@@ -534,15 +385,8 @@ a {
     transition: background-color var(--ease), color var(--ease);
 }
 
-.location-link svg {
-    width: 16px;
-    height: 16px;
-}
-
-.location-link:hover {
-    background-color: #f5f5f4;
-    color: var(--color-accent);
-}
+.location-link svg { width: 16px; height: 16px; }
+.location-link:hover { background-color: #f5f5f4; color: var(--color-accent); }
 
 .schedule-address,
 .schedule-time {
@@ -552,12 +396,7 @@ a {
     line-height: 1.75;
 }
 
-
-/* ==========================================================================
-   8. RSVP
-   ========================================================================== */
-
-#rsvp,
+/* RSVP */
 .rsvp-section {
     position: relative;
     display: flex;
@@ -570,7 +409,6 @@ a {
     isolation: isolate;
 }
 
-/* Decorative flower, left edge */
 .rsvp-section::before {
     content: "";
     position: absolute;
@@ -584,7 +422,6 @@ a {
     pointer-events: none;
 }
 
-/* Title, divider and intro sit above the card */
 .rsvp-container {
     display: flex;
     width: 100%;
@@ -592,10 +429,6 @@ a {
     flex-direction: column;
     align-items: center;
     text-align: center;
-}
-
-#rsvp .heart-divider {
-    margin: 24px auto 28px;
 }
 
 .rsvp-intro {
@@ -614,39 +447,14 @@ a {
     background-color: var(--color-white);
     border: 1px solid #f0ebe6;
     border-radius: 20px;
-    box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04),
-                0 12px 32px rgba(28, 25, 23, 0.06);
+    box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04), var(--shadow-card);
     text-align: left;
 }
 
-/* ---------- Form layout ---------- */
-
-.rsvp-form {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.form-group label,
-.group-label {
-    color: var(--color-ink);
-    font-size: 16px;
-    font-weight: 500;
-}
-
-.field-hint {
-    margin-left: 6px;
-    color: #8a847e;
-    font-weight: 400;
-}
-
-/* ---------- Text, number and select fields ---------- */
+.rsvp-form { display: flex; flex-direction: column; gap: 24px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group label, .group-label { color: var(--color-ink); font-size: 16px; font-weight: 500; }
+.field-hint { margin-left: 6px; color: #8a847e; font-weight: 400; }
 
 .rsvp-form input[type="text"],
 .rsvp-form input[type="number"],
@@ -658,19 +466,12 @@ a {
     background-color: var(--color-white);
     border: 1px solid var(--color-border);
     border-radius: 10px;
-    box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
     font-family: inherit;
     font-size: 16px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.rsvp-form input::placeholder {
-    color: #8a8580;
-    opacity: 1;
-}
-
-.rsvp-form input:focus,
-.rsvp-form select:focus {
+.rsvp-form input::placeholder { color: #8a8580; opacity: 1; }
+.rsvp-form input:focus, .rsvp-form select:focus {
     outline: none;
     border-color: #18181b;
     box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.1);
@@ -687,22 +488,10 @@ a {
     cursor: pointer;
 }
 
-/* Grey "Please select…" until a meal is chosen */
-.rsvp-form select:required:invalid {
-    color: #8a8580;
-}
+.rsvp-form select:required:invalid { color: #8a8580; }
+.rsvp-form select option { color: var(--color-ink); }
 
-.rsvp-form select option {
-    color: var(--color-ink);
-}
-
-/* ---------- Attendance tiles ---------- */
-
-.radio-group {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
+.radio-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 .radio-group .radio-option {
     position: relative;
@@ -715,16 +504,9 @@ a {
     background-color: var(--color-white);
     border: 1px solid var(--color-border);
     border-radius: 10px;
-    box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
     font-size: 16px;
     font-weight: 500;
-    text-align: center;
     cursor: pointer;
-    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.radio-group .radio-option:hover {
-    border-color: #a8a29e;
 }
 
 .radio-group .radio-option:has(input:checked) {
@@ -733,46 +515,20 @@ a {
     border-color: #18181b;
 }
 
-.radio-group .radio-option:has(input:focus-visible) {
-    outline: 2px solid #18181b;
-    outline-offset: 2px;
-}
-
-/* The real radio stays in place (so validation and keyboard work) but is invisible */
 .radio-option input[type="radio"] {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
     opacity: 0;
     cursor: pointer;
 }
 
-/* ---------- Conditional guest & meal fields ---------- */
-
-.attending-details {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-.attending-details.hidden {
-    display: none;
-}
-
-.guest-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-/* ---------- Submit and feedback ---------- */
+.attending-details { display: flex; flex-direction: column; gap: 24px; }
+.attending-details.hidden { display: none; }
+.guest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 
 .rsvp-submit {
     width: 100%;
     min-height: 46px;
-    margin-top: 4px;
     padding: 0 24px;
     color: var(--color-white);
     background-color: #18181b;
@@ -782,52 +538,18 @@ a {
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
-.rsvp-submit:hover {
-    background-color: #000;
-}
+.rsvp-submit:hover { background-color: #000; }
+.rsvp-submit:disabled { opacity: 0.6; cursor: not-allowed; }
 
-.rsvp-submit:active {
-    transform: scale(0.99);
-}
+.rsvp-feedback { margin: 16px 0 0; font-size: 15px; text-align: center; }
+.rsvp-feedback:empty { display: none; }
+.rsvp-feedback.is-success { color: var(--color-success); }
+.rsvp-feedback.is-error { color: #b91c1c; }
+.rsvp-feedback a { color: var(--color-ink); text-decoration: underline; }
 
-.rsvp-submit:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.rsvp-feedback {
-    margin: 16px 0 0;
-    color: var(--color-text);
-    font-size: 15px;
-    line-height: 1.5;
-    text-align: center;
-}
-
-.rsvp-feedback:empty {
-    display: none;
-}
-
-.rsvp-feedback.is-success {
-    color: var(--color-success);
-}
-
-.rsvp-feedback.is-error {
-    color: #b91c1c;
-}
-
-.rsvp-feedback a {
-    color: var(--color-ink);
-    text-decoration: underline;
-}
-
-
-/* ==========================================================================
-   9. GIFTS
-   ========================================================================== */
-
+/* Gifts */
 #gifts {
     display: flex;
     width: 100%;
@@ -861,11 +583,9 @@ a {
     background-color: var(--color-white);
     border: 1px solid #f3efeb;
     border-radius: 20px;
-    box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04),
-                0 12px 32px rgba(28, 25, 23, 0.07);
+    box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04), var(--shadow-card);
 }
 
-/* Empty state: dashed box with a gift emoji */
 .gifts-empty {
     display: flex;
     min-height: 250px;
@@ -878,277 +598,145 @@ a {
     border-radius: 14px;
 }
 
-.gifts-empty-icon {
-    font-size: 48px;
-    line-height: 1;
-}
+.gifts-empty-icon { font-size: 48px; line-height: 1; }
+.gifts-empty-title { margin: 0; color: var(--color-ink); font-size: 18px; font-weight: 600; }
+.gifts-note { margin: 36px 0 0; color: var(--color-muted); font-size: 14px; }
 
-.gifts-empty-title {
-    margin: 0;
-    color: var(--color-ink);
-    font-size: 18px;
-    font-weight: 600;
-}
-
-.gifts-note {
-    margin: 36px 0 0;
-    color: var(--color-muted);
-    font-size: 14px;
-}
-
-.gift-icon {
-    display: inline-flex;
-    width: 48px;
-    height: 48px;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 16px;
-    color: var(--color-accent);
-    background-color: var(--color-accent-soft);
-    border-radius: 50%;
-}
-
-.gift-card-heading {
-    margin: 0;
-    color: var(--color-ink);
-    font-family: var(--font-serif);
-    font-size: 22px;
-    font-weight: 400;
-}
-
-.gift-card-subtext {
-    margin: 6px 0 24px;
-    color: var(--color-muted);
-    font-size: 14px;
-}
-
-.gift-details {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px 0;
-    border-top: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
-    text-align: left;
-}
-
-.gift-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 14px;
-}
-
-.gift-label {
-    color: var(--color-muted);
-}
-
-.gift-value {
-    color: var(--color-ink);
-    font-weight: 500;
-    word-break: break-all;
-}
-
-.copy-gift-btn {
-    margin-top: 22px;
-    padding: 10px 22px;
-    color: var(--color-accent-strong);
-    background-color: var(--color-white);
-    border: 1px solid var(--color-accent-strong);
-    border-radius: var(--radius-sm);
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.copy-gift-btn:hover {
-    color: var(--color-white);
-    background-color: var(--color-accent-strong);
-}
-
-.copy-feedback {
-    display: block;
-    min-height: 18px;
-    margin-top: 8px;
-    color: var(--color-success);
-    font-size: 13px;
-}
-
-
-/* ==========================================================================
-   10. FOOTER
-   ========================================================================== */
-
+/* Footer */
 .site-footer {
     width: 100%;
-    min-height: clamp(300px, 16.4vw, 420px); /* keeps the wave proportions on wide screens */
+    min-height: clamp(300px, 16.4vw, 420px);
     padding: 96px 24px 128px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 236' preserveAspectRatio='none'%3E%3Cpath fill='%23faf7f3' d='M0 12C300 0 520 20 760 12C1000 4 1200 16 1440 8V236H0Z'/%3E%3Cpath fill='%23f4ece2' d='M0 24C266 24 454 236 720 236C986 236 1174 24 1440 24V236H0Z'/%3E%3C/svg%3E") center bottom / max(100%, 900px) 100% no-repeat,
                 var(--color-white);
     text-align: center;
 }
 
-.footer-container {
-    display: flex;
-    width: 100%;
-    max-width: var(--content-width);
-    flex-direction: column;
+.footer-container { display: flex; width: 100%; max-width: var(--content-width); flex-direction: column; align-items: center; margin: 0 auto; }
+.footer-title { margin: 0; color: #000; font-family: var(--font-display); font-size: clamp(30px, 4vw, 40px); font-weight: 400; line-height: 1.15; }
+.footer-names { margin: 12px 0 0; color: var(--color-muted); font-size: 18px; font-style: italic; }
+
+/* Language toggle & suggestion banner */
+.lang-toggle {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    z-index: 1000;
+    display: inline-flex;
     align-items: center;
-    margin: 0 auto;
+    gap: 4px;
+    padding: 5px 12px;
+    color: var(--color-ink);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(28, 25, 23, 0.06);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
 }
 
-.footer-title {
-    margin: 0;
-    color: #000;
-    font-family: var(--font-display);
-    font-size: clamp(30px, 4vw, 40px);
-    font-weight: 400;
-    line-height: 1.15;
+.lang-toggle button {
+    padding: 2px 4px;
+    color: inherit;
+    background: none;
+    border: none;
+    font: inherit;
+    opacity: 0.55;
+    cursor: pointer;
 }
 
-.footer-names {
-    margin: 12px 0 0;
-    color: var(--color-muted);
-    font-size: 18px;
-    font-style: italic;
+.lang-toggle button.active {
+    opacity: 1;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
-@media (max-width: 600px) {
-    .site-footer {
-        padding: 72px 24px 96px;
-    }
+.lang-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    z-index: 1000;
+    display: flex;
+    max-width: calc(100vw - 32px);
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px;
+    color: var(--color-ink);
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    box-shadow: var(--shadow-card);
+    font-size: 0.9rem;
+    transform: translateX(-50%);
 }
 
+.lang-banner[hidden] { display: none; }
 
-/* ==========================================================================
-   11. RESPONSIVE
-   ========================================================================== */
+.lang-banner-switch {
+    padding: 6px 14px;
+    color: var(--color-white);
+    background: var(--color-accent-strong);
+    border: none;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+}
 
-/* Tablet and up */
+.lang-banner-switch:hover { background: var(--color-accent-dark); }
+
+.lang-banner-close {
+    padding: 0 2px;
+    color: inherit;
+    background: none;
+    border: none;
+    font-size: 1.15rem;
+    line-height: 1;
+    opacity: 0.65;
+    cursor: pointer;
+}
+
+/* Responsive & accessibility */
 @media (min-width: 640px) {
-    .hero-title   { font-size: 60px; }
+    .hero-title { font-size: 60px; }
     .wedding-date { font-size: 16px; }
 }
 
-/* Desktop */
 @media (min-width: 768px) {
     .hero-title { font-size: 72px; }
 }
 
-/* Tablet and below */
 @media (max-width: 768px) {
-    .rsvp-section::before {
-        width: 180px;
-        height: 400px;
-        opacity: 0.5;
-    }
+    .rsvp-section::before { width: 180px; height: 400px; opacity: 0.5; }
 }
 
-/* Mobile */
 @media (max-width: 600px) {
-    .side-nav {
-        display: none;
-    }
-
-    #welcome {
-        padding: 40px 24px;
-    }
-
-    #schedule {
-        padding: 30px 20px 45px;
-    }
-
-    .schedule-section {
-        padding: 40px 20px;
-    }
-
-    .schedule-location {
-        font-size: 23px;
-    }
-
-    .location-link {
-        width: 30px;
-        height: 30px;
-        margin-left: 7px;
-    }
-
-    .schedule-address,
-    .schedule-time {
-        font-size: 14px;
-    }
-
-    .welcome-divider,
-    #rsvp .heart-divider {
-        margin: 20px auto 26px;
-    }
+    .side-nav { display: none; }
+    .lang-toggle { top: 12px; right: 12px; font-size: 0.8rem; }
+    .lang-banner { flex-wrap: wrap; justify-content: center; border-radius: 18px; padding: 12px 16px; text-align: center; }
+    .schedule-location { font-size: 23px; }
+    .location-link { width: 30px; height: 30px; margin-left: 7px; }
+    .site-footer { padding: 72px 24px 96px; }
 }
 
-/* Small mobile */
 @media (max-width: 480px) {
-    .hero-title {
-        font-size: 36px;
-    }
-
-    .wedding-date {
-        gap: 8px;
-        font-size: 12px;
-    }
-
-    .scroll-down {
-        bottom: 20px;
-    }
-
-    .rsvp-section::before {
-        width: 110px;
-        height: 280px;
-        opacity: 0.3;
-    }
-
-    .rsvp-card {
-        padding: 36px 24px;
-    }
-
-    .guest-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .gifts-card {
-        padding: 14px 14px 20px;
-    }
-
-    .gift-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 2px;
-    }
-
+    .hero-title { font-size: 36px; }
+    .wedding-date { gap: 8px; font-size: 12px; }
+    .rsvp-section::before { width: 110px; height: 280px; opacity: 0.3; }
+    .rsvp-card { padding: 36px 24px; }
+    .guest-grid { grid-template-columns: 1fr; }
 }
 
-
-/* ==========================================================================
-   12. ACCESSIBILITY
-   ========================================================================== */
-
-/* Visible keyboard focus everywhere */
-a:focus-visible,
-button:focus-visible,
-select:focus-visible {
+a:focus-visible, button:focus-visible, select:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
 }

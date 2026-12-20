@@ -1,14 +1,63 @@
-/* ==========================================================================
-   WEDDING SITE SCRIPT
-   --------------------------------------------------------------------------
-   1. Configuration
-   2. Side navigation
-   3. RSVP form (Web3Forms, with mailto fallback)
-   4. Gift copy button (only active if the button exists in the HTML)
-   5. Wedding countdown
-   ========================================================================== */
-
 "use strict";
+
+const CONFIG = {
+    hostEmail: "romanthapa074@gmail.com",
+    accessKey: "a953da46-db2b-47b3-9e85-d3008883c9d4",
+    formEndpoint: "https://api.web3forms.com/submit",
+    siteName: "Wedding of Rakshya & Paul",
+    weddingDate: new Date(2027, 0, 15),
+    navRevealDelay: 300
+};
+
+const MS_PER_DAY = 1000 * 60 * 60 * 24;
+
+const JS_MESSAGES = {
+    en: {
+        sending: "Sending…",
+        attendingYes: "Yes, I will be there",
+        attendingNo: "Sorry, I can't make it",
+        rsvpSuccessYes: (name) => `Thank you, ${name}! Your RSVP has been received. We can't wait to celebrate with you!`,
+        rsvpSuccessNo: (name) => `Thank you for letting us know, ${name}. You will be missed!`,
+        fallbackPrefix: "Could not send automatically. ",
+        fallbackLink: "Click here to send via email",
+        mailtoName: "Name",
+        mailtoAttending: "Attending",
+        mailtoAdults: "Adults (18+)",
+        mailtoChildren: "Children (0-17)",
+        mailtoMeal: "Meal Preference",
+        copied: "Copied to clipboard!",
+        copyFailed: "Unable to copy automatically.",
+        daysLeft: (n) => `${n} days to go`,
+        oneDayLeft: "1 day to go",
+        today: "Today is the day!",
+        after: "Happily Ever After!"
+    },
+    de: {
+        sending: "Wird gesendet…",
+        attendingYes: "Ja, ich bin dabei",
+        attendingNo: "Schade, ich kann leider nicht",
+        rsvpSuccessYes: (name) => `Danke, ${name}! Deine Zusage ist angekommen. Wir freuen uns riesig darauf, mit dir zu feiern!`,
+        rsvpSuccessNo: (name) => `Danke für deine Rückmeldung, ${name}. Du wirst vermisst!`,
+        fallbackPrefix: "Automatisches Senden fehlgeschlagen. ",
+        fallbackLink: "Hier klicken, um per E-Mail zu senden",
+        mailtoName: "Name",
+        mailtoAttending: "Teilnahme",
+        mailtoAdults: "Erwachsene (18+)",
+        mailtoChildren: "Kinder (0-17)",
+        mailtoMeal: "Essenswunsch",
+        copied: "In die Zwischenablage kopiert!",
+        copyFailed: "Automatisches Kopieren nicht möglich.",
+        daysLeft: (n) => `Noch ${n} Tage`,
+        oneDayLeft: "Noch 1 Tag",
+        today: "Heute ist der große Tag!",
+        after: "Und sie lebten glücklich bis ans Ende!"
+    }
+};
+
+function t() {
+    const lang = document.documentElement.lang || localStorage.getItem("siteLang") || "en";
+    return JS_MESSAGES[lang.toLowerCase().startsWith("de") ? "de" : "en"];
+}
 
 document.addEventListener("DOMContentLoaded", () => {
     initSideNavigation();
@@ -17,124 +66,59 @@ document.addEventListener("DOMContentLoaded", () => {
     initCountdown();
 });
 
-
-/* ==========================================================================
-   1. CONFIGURATION
-   ========================================================================== */
-
-const CONFIG = {
-    hostEmail: "romanthapa074@gmail.com",
-    accessKey: "a953da46-db2b-47b3-9e85-d3008883c9d4",
-    formEndpoint: "https://api.web3forms.com/submit",
-    siteName: "Wedding of Rakshya & Paul",
-    weddingDate: new Date(2027, 0, 15), // months are 0-indexed: 0 = January
-    navRevealDelay: 300                 // ms before the side nav fades in
-};
-
-const MS_PER_DAY = 1000 * 60 * 60 * 24;
-
-
-
-/* ==========================================================================
-   2. SIDE NAVIGATION
-   Smoothly reveals navigation and highlights current section.
-   ========================================================================== */
-
 function initSideNavigation() {
     const sideNav = document.querySelector(".side-nav");
     const sections = document.querySelectorAll("section[id]");
     const navLinks = document.querySelectorAll(".side-nav a");
-
-    if (!sideNav || sections.length === 0) return;
+    if (!sideNav || !sections.length) return;
 
     let ticking = false;
     let revealTimer = null;
 
-    const getCurrentSection = () => {
+    const update = () => {
         const activationPoint = window.innerHeight * 0.35;
         let current = sections[0];
-
-        sections.forEach((section) => {
-            if (section.getBoundingClientRect().top <= activationPoint) {
-                current = section;
-            }
+        sections.forEach((s) => {
+            if (s.getBoundingClientRect().top <= activationPoint) current = s;
         });
 
-        return current;
-    };
-
-    const setNavVisibility = (visible) => {
-
-        if (!visible) {
+        const showNav = current.id !== "intro";
+        if (!showNav) {
             clearTimeout(revealTimer);
             revealTimer = null;
-
             sideNav.classList.remove("show");
-            return;
-        }
-
-        if (
-            !sideNav.classList.contains("show") &&
-            revealTimer === null
-        ) {
+        } else if (!sideNav.classList.contains("show") && revealTimer === null) {
             revealTimer = setTimeout(() => {
                 sideNav.classList.add("show");
                 revealTimer = null;
             }, CONFIG.navRevealDelay);
         }
-    };
 
-    const setActiveLink = (sectionId) => {
         navLinks.forEach((link) => {
-
-            const isActive =
-                link.getAttribute("href") === `#${sectionId}`;
-
-            link.classList.toggle("active", isActive);
-
-            if (isActive) {
-                link.setAttribute("aria-current", "location");
-            } else {
-                link.removeAttribute("aria-current");
-            }
+            const active = link.getAttribute("href") === `#${current.id}`;
+            link.classList.toggle("active", active);
+            if (active) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
         });
-    };
-
-    const update = () => {
-        const current = getCurrentSection();
-
-        setNavVisibility(current.id !== "intro");
-        setActiveLink(current.id);
 
         ticking = false;
     };
 
     const requestUpdate = () => {
-        if (ticking) return;
-
-        ticking = true;
-        requestAnimationFrame(update);
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+        }
     };
 
-    window.addEventListener("scroll", requestUpdate, {
-        passive: true
-    });
-
+    window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", requestUpdate);
-
     update();
 }
-
-
-
-/* ==========================================================================
-   3. RSVP FORM
-   ========================================================================== */
 
 function initRsvpForm() {
     const form = document.querySelector("#rsvp-form");
     const details = document.querySelector("#attending-details");
-
     if (!form || !details) return;
 
     const nameInput = form.querySelector("#guest-name");
@@ -145,7 +129,6 @@ function initRsvpForm() {
     const feedback = document.querySelector("#rsvp-feedback");
     const radios = form.querySelectorAll('input[name="attending"]');
 
-    /* Show guest and meal fields only when the guest is attending */
     const setAttending = (isAttending) => {
         details.classList.toggle("hidden", !isAttending);
         adultInput.required = isAttending;
@@ -153,9 +136,7 @@ function initRsvpForm() {
     };
 
     radios.forEach((radio) => {
-        radio.addEventListener("change", (event) => {
-            setAttending(event.target.value === "yes");
-        });
+        radio.addEventListener("change", (e) => setAttending(e.target.value === "yes"));
     });
 
     const showFeedback = (message, state) => {
@@ -163,81 +144,68 @@ function initRsvpForm() {
         feedback.textContent = message;
     };
 
-    /* If sending fails, offer a pre-filled email instead */
     const showMailtoFallback = (subject, body) => {
+        const msg = t();
         const link = document.createElement("a");
         link.href = `mailto:${CONFIG.hostEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        link.textContent = "Click here to send via email";
-
+        link.textContent = msg.fallbackLink;
         feedback.className = "rsvp-feedback is-error";
-        feedback.textContent = "Could not send automatically. ";
+        feedback.textContent = msg.fallbackPrefix;
         feedback.append(link, ".");
     };
 
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
-
+        const msg = t();
         const guestName = nameInput.value.trim();
-        const attendingRadio = form.querySelector('input[name="attending"]:checked');
-        const isAttending = attendingRadio?.value === "yes";
+        const isAttending = form.querySelector('input[name="attending"]:checked')?.value === "yes";
 
         const adults = isAttending ? adultInput.value : "0";
         const children = isAttending ? childInput.value : "0";
         const meal = isAttending ? mealSelect.options[mealSelect.selectedIndex].text : "N/A";
-        const attendingLabel = isAttending ? "Yes, I will be there" : "Sorry, I can't make it";
+        const attendingLabel = isAttending ? msg.attendingYes : msg.attendingNo;
         const subject = `Wedding RSVP: ${guestName} (${isAttending ? "Attending" : "Not Attending"})`;
-
-        const payload = {
-            access_key: CONFIG.accessKey,
-            subject,
-            from_name: `${CONFIG.siteName} RSVP`,
-            name: guestName,
-            attending: attendingLabel,
-            adult_guests: adults,
-            child_guests: children,
-            meal_preference: meal
-        };
 
         const originalLabel = submitBtn.textContent;
         submitBtn.disabled = true;
-        submitBtn.textContent = "Sending…";
+        submitBtn.textContent = msg.sending;
         feedback.className = "rsvp-feedback";
         feedback.textContent = "";
 
         try {
             const response = await fetch(CONFIG.formEndpoint, {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify(payload)
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify({
+                    access_key: CONFIG.accessKey,
+                    subject,
+                    from_name: `${CONFIG.siteName} RSVP`,
+                    name: guestName,
+                    attending: attendingLabel,
+                    adult_guests: adults,
+                    child_guests: children,
+                    meal_preference: meal
+                })
             });
 
             const result = await response.json();
-
-            if (!result.success) {
-                throw new Error(result.message || "Submission failed");
-            }
+            if (!result.success) throw new Error(result.message || "Submission failed");
 
             showFeedback(
-                isAttending
-                    ? `Thank you, ${guestName}! Your RSVP has been received. We can't wait to celebrate with you!`
-                    : `Thank you for letting us know, ${guestName}. You will be missed!`,
+                isAttending ? msg.rsvpSuccessYes(guestName) : msg.rsvpSuccessNo(guestName),
                 "success"
             );
-
             form.reset();
             setAttending(false);
-        } catch (error) {
+        } catch {
             showMailtoFallback(
                 subject,
                 [
-                    `Name: ${guestName}`,
-                    `Attending: ${attendingLabel}`,
-                    `Adults (18+): ${adults}`,
-                    `Children (0-17): ${children}`,
-                    `Meal Preference: ${meal}`
+                    `${msg.mailtoName}: ${guestName}`,
+                    `${msg.mailtoAttending}: ${attendingLabel}`,
+                    `${msg.mailtoAdults}: ${adults}`,
+                    `${msg.mailtoChildren}: ${children}`,
+                    `${msg.mailtoMeal}: ${meal}`
                 ].join("\n")
             );
         } finally {
@@ -247,64 +215,44 @@ function initRsvpForm() {
     });
 }
 
-
-/* ==========================================================================
-   4. GIFT COPY BUTTON
-   Does nothing while the bank-details block is commented out in the HTML.
-   ========================================================================== */
-
 function initGiftCopyButton() {
     const copyBtn = document.querySelector(".copy-gift-btn");
     const copyFeedback = document.querySelector("#copy-feedback");
-
     if (!copyBtn || !copyFeedback) return;
 
     copyBtn.addEventListener("click", async () => {
-        const targetId = copyBtn.dataset.copyTarget;
-        const text = document.getElementById(targetId)?.textContent.trim();
-
+        const msg = t();
+        const text = document.getElementById(copyBtn.dataset.copyTarget)?.textContent.trim();
         if (!text) return;
 
         try {
             await navigator.clipboard.writeText(text);
-            copyFeedback.textContent = "Copied to clipboard!";
-        } catch (error) {
-            copyFeedback.textContent = "Unable to copy automatically.";
+            copyFeedback.textContent = msg.copied;
+        } catch {
+            copyFeedback.textContent = msg.copyFailed;
         }
 
-        setTimeout(() => {
-            copyFeedback.textContent = "";
-        }, 2500);
+        setTimeout(() => { copyFeedback.textContent = ""; }, 2500);
     });
 }
 
-
-/* ==========================================================================
-   5. WEDDING COUNTDOWN
-   ========================================================================== */
-
 function initCountdown() {
     const countdown = document.querySelector(".countdown");
-
     if (!countdown) return;
 
-    const getMessage = () => {
+    const render = () => {
+        const msg = t();
         const now = new Date();
         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         const daysLeft = Math.round((CONFIG.weddingDate - today) / MS_PER_DAY);
 
-        if (daysLeft > 1) return `${daysLeft} days to go`;
-        if (daysLeft === 1) return "1 day to go";
-        if (daysLeft === 0) return "Today is the day!";
-        return "Happily Ever After!";
-    };
-
-    const render = () => {
-        countdown.textContent = getMessage();
+        if (daysLeft > 1) countdown.textContent = msg.daysLeft(daysLeft);
+        else if (daysLeft === 1) countdown.textContent = msg.oneDayLeft;
+        else if (daysLeft === 0) countdown.textContent = msg.today;
+        else countdown.textContent = msg.after;
     };
 
     render();
-
-    // Refresh hourly so the number rolls over after midnight
+    document.addEventListener("langchange", render);
     setInterval(render, 1000 * 60 * 60);
 }

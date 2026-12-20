@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wedding of Rakshya &amp; Paul</title>
+    <title data-i18n="pageTitle">Wedding of Rakshya &amp; Paul</title>
     <meta name="description" content="Join Rakshya and Paul for their wedding on Friday, January 15, 2027 in Mainz. Find the schedule, location and RSVP here.">
     <meta name="theme-color" content="#f24766">
 
@@ -27,12 +27,26 @@
         </symbol>
     </svg>
 
+    <!-- Subtle top-right language toggle -->
+    <div class="lang-toggle" aria-label="Language switcher">
+        <button type="button" onclick="setLang('en')" id="btn-en" class="active">EN</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" onclick="setLang('de')" id="btn-de">DE</button>
+    </div>
+
+    <!-- Auto-detect German suggestion banner (hidden by default) -->
+    <div id="lang-banner" class="lang-banner" role="region" aria-label="Language suggestion" hidden>
+        <span>Möchtest du diese Seite auf Deutsch sehen?</span>
+        <button type="button" class="lang-banner-switch" onclick="setLang('de')">Auf Deutsch wechseln</button>
+        <button type="button" class="lang-banner-close" onclick="dismissBanner()" aria-label="Close">×</button>
+    </div>
+
     <nav class="side-nav" aria-label="Page sections">
-        <a href="#intro">Intro</a>
-        <a href="#welcome" class="active">Welcome</a>
-        <a href="#schedule">Schedule &amp; Locations</a>
-        <a href="#rsvp">RSVP</a>
-        <a href="#gifts">Gifts</a>
+        <a href="#intro" data-i18n="navIntro">Intro</a>
+        <a href="#welcome" class="active" data-i18n="welcomeHeading">Welcome</a>
+        <a href="#schedule" data-i18n="scheduleHeading">Schedule &amp; Locations</a>
+        <a href="#rsvp" data-i18n="rsvpHeading">RSVP</a>
+        <a href="#gifts" data-i18n="giftsHeading">Gifts</a>
     </nav>
 
     <main>
@@ -51,14 +65,14 @@
                     </div>
 
                     <div class="hero-subtitle">
-                        <span>We're getting married</span>
+                        <span data-i18n="tagline">We're getting married</span>
                         <span class="subtitle-line"></span>
                     </div>
                 </div>
 
-                <h1 class="hero-title">Wedding of Rakshya and Paul</h1>
+                <h1 class="hero-title" data-i18n="title">Wedding of Rakshya and Paul</h1>
 
-                <div class="heart-divider" aria-hidden="true">
+                <div class="heart-divider hero-divider" aria-hidden="true">
                     <span></span>
                     <svg class="main-heart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <use href="#icon-heart"/>
@@ -79,7 +93,7 @@
                         <path d="M12 18h.01"/>
                         <path d="M16 18h.01"/>
                     </svg>
-                    Friday, January 15, 2027
+                    <span data-i18n="date">Friday, January 15, 2027</span>
                 </time>
 
                 <span class="countdown"></span>
@@ -96,18 +110,18 @@
         <section id="welcome" class="welcome-section">
             <div class="welcome-content">
 
-                <h2 class="welcome-title">Welcome</h2>
+                <h2 class="section-title" data-i18n="welcomeHeading">Welcome</h2>
 
-                <div class="welcome-divider" aria-hidden="true">
+                <div class="heart-divider" aria-hidden="true">
                     <span></span>
-                    <svg class="welcome-heart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="divider-heart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <use href="#icon-heart"/>
                     </svg>
                     <span></span>
                 </div>
 
-                <p class="welcome-message">We're getting married – and you're invited!</p>
-                <p class="welcome-message">On Friday, January 15, 2027, we'd love to celebrate this special day with you. We're so excited to see you and share a celebration none of us will forget.</p>
+                <p class="welcome-message" data-i18n="welcomeSub">We're getting married – and you're invited!</p>
+                <p class="welcome-message" data-i18n="welcomeBody">On Friday, January 15, 2027, we'd love to celebrate this special day with you. We're so excited to see you and share a celebration none of us will forget.</p>
 
             </div>
         </section>
@@ -118,11 +132,11 @@
             <div class="schedule-container">
 
                 <div class="schedule-header">
-                    <h2 class="schedule-title">Schedule &amp; Locations</h2>
+                    <h2 class="section-title" data-i18n="scheduleHeading">Schedule &amp; Locations</h2>
 
-                    <div class="schedule-divider" aria-hidden="true">
+                    <div class="heart-divider" aria-hidden="true">
                         <span></span>
-                        <svg class="schedule-heart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="divider-heart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <use href="#icon-heart"/>
                         </svg>
                         <span></span>
@@ -134,7 +148,7 @@
                         <div class="schedule-details">
 
                             <h3 class="schedule-location">
-                                Zeitlos am Proviant Magazin
+                                <span data-i18n="venueName">Zeitlos am Proviant Magazin</span>
                                 <a class="location-link"
                                    href="https://www.google.com/maps/search/?api=1&amp;query=Zeitlos+am+Proviant+Magazin%2C+Schillerstra%C3%9Fe+11A%2C+55116+Mainz"
                                    target="_blank"
@@ -149,8 +163,8 @@
                                 </a>
                             </h3>
 
-                            <p class="schedule-address">Schillerstraße 11A, 55116 Mainz</p>
-                            <p class="schedule-time">Friday, January 15, 2027 · 15:00 – 20:00</p>
+                            <p class="schedule-address" data-i18n="venueAddress">Schillerstraße 11A, 55116 Mainz</p>
+                            <p class="schedule-time" data-i18n="venueTime">Friday, January 15, 2027 · 15:00 – 20:00</p>
 
                         </div>
                     </li>
@@ -164,36 +178,36 @@
         <section id="rsvp" class="rsvp-section">
             <div class="rsvp-container">
 
-                <h2 class="rsvp-title">RSVP</h2>
+                <h2 class="section-title" data-i18n="rsvpHeading">RSVP</h2>
 
                 <div class="heart-divider" aria-hidden="true">
                     <span></span>
-                    <svg class="rsvp-heart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="divider-heart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <use href="#icon-heart"/>
                     </svg>
                     <span></span>
                 </div>
 
-                <p class="rsvp-intro">Please let us know if you'll be there and who you're bringing.</p>
+                <p class="rsvp-intro" data-i18n="rsvpPrompt">Please let us know if you'll be there and who you're bringing.</p>
 
                 <div class="rsvp-card">
                     <form id="rsvp-form" class="rsvp-form">
 
                         <div class="form-group">
-                            <label for="guest-name">Your Name</label>
-                            <input type="text" id="guest-name" name="name" placeholder="First and last name" autocomplete="name" required>
+                            <label for="guest-name" data-i18n="nameLabel">Your Name</label>
+                            <input type="text" id="guest-name" name="name" placeholder="First and last name" data-i18n-placeholder="namePlaceholder" autocomplete="name" required>
                         </div>
 
                         <div class="form-group" role="radiogroup" aria-labelledby="attending-label">
-                            <span class="group-label" id="attending-label">Will you be there?</span>
+                            <span class="group-label" id="attending-label" data-i18n="attendanceLabel">Will you be there?</span>
                             <div class="radio-group">
                                 <label class="radio-option">
                                     <input type="radio" name="attending" value="yes" required>
-                                    <span>Yes, I'll be there</span>
+                                    <span data-i18n="attendingYes">Yes, I'll be there</span>
                                 </label>
                                 <label class="radio-option">
                                     <input type="radio" name="attending" value="no">
-                                    <span>No, sorry</span>
+                                    <span data-i18n="attendingNo">No, sorry</span>
                                 </label>
                             </div>
                         </div>
@@ -204,34 +218,34 @@
                             <div class="guest-grid">
                                 <div class="form-group">
                                     <label for="adult-guests">
-                                        Adult guests
-                                        <span class="field-hint">age 18+</span>
+                                        <span data-i18n="adultsLabel">Adult guests</span>
+                                        <span class="field-hint" data-i18n="adultsHint">age 18+</span>
                                     </label>
                                     <input type="number" id="adult-guests" name="adults" min="1" max="10" value="1" inputmode="numeric">
                                 </div>
 
                                 <div class="form-group">
                                     <label for="child-guests">
-                                        Child guests
-                                        <span class="field-hint">up to age 17</span>
+                                        <span data-i18n="childrenLabel">Child guests</span>
+                                        <span class="field-hint" data-i18n="childrenHint">up to age 17</span>
                                     </label>
                                     <input type="number" id="child-guests" name="children" min="0" max="10" value="0" inputmode="numeric">
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <label for="meal-preference">Meal preference</label>
+                                <label for="meal-preference" data-i18n="mealLabel">Meal preference</label>
                                 <select id="meal-preference" name="meal">
-                                    <option value="" disabled selected>Please select…</option>
-                                    <option value="no-preference">No preference</option>
-                                    <option value="vegetarian">Vegetarian</option>
-                                    <option value="vegan">Vegan</option>
+                                    <option value="" disabled selected data-i18n="mealPlaceholder">Please select…</option>
+                                    <option value="no-preference" data-i18n="mealNone">No preference</option>
+                                    <option value="vegetarian" data-i18n="mealVegetarian">Vegetarian</option>
+                                    <option value="vegan" data-i18n="mealVegan">Vegan</option>
                                 </select>
                             </div>
 
                         </div>
 
-                        <button type="submit" class="rsvp-submit">Submit</button>
+                        <button type="submit" class="rsvp-submit" data-i18n="submitBtn">Submit</button>
                     </form>
 
                     <p id="rsvp-feedback" class="rsvp-feedback" aria-live="polite"></p>
@@ -245,52 +259,27 @@
         <section id="gifts" class="gifts-section">
             <div class="gifts-container">
 
-                <h2 class="gifts-title">Gifts</h2>
+                <h2 class="section-title" data-i18n="giftsHeading">Gifts</h2>
 
-                <div class="gifts-divider" aria-hidden="true">
+                <div class="heart-divider" aria-hidden="true">
                     <span></span>
-                    <svg class="gifts-heart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="divider-heart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <use href="#icon-heart"/>
                     </svg>
                     <span></span>
                 </div>
 
-                <p class="gifts-message">
+                <p class="gifts-message" data-i18n="giftsBody">
                     Want to give us a gift? Just pick something from our gift list and reserve it – that way nothing gets bought twice.
                 </p>
 
                 <div class="gifts-card">
                     <div class="gifts-empty">
                         <span class="gifts-empty-icon" aria-hidden="true">🎁</span>
-                        <p class="gifts-empty-title">No wishes yet</p>
+                        <p class="gifts-empty-title" data-i18n="noWishes">No wishes yet</p>
                     </div>
 
-                    <p class="gifts-note">Links may contain affiliate links.</p>
-
-                    <!--
-                    Bank details (disabled for now)
-
-                    <h3 class="gift-card-heading">Honeymoon &amp; Future Fund</h3>
-                    <p class="gift-card-subtext">Bank Transfer / PayPal</p>
-
-                    <div class="gift-details">
-                        <div class="gift-row">
-                            <span class="gift-label">Account Holder</span>
-                            <span class="gift-value">Rakshya &amp; Paul</span>
-                        </div>
-                        <div class="gift-row">
-                            <span class="gift-label">IBAN / Account</span>
-                            <span class="gift-value" id="gift-account">DE89 3704 0044 0532 0130 00</span>
-                        </div>
-                        <div class="gift-row">
-                            <span class="gift-label">PayPal</span>
-                            <span class="gift-value">rakshya.paul@example.com</span>
-                        </div>
-                    </div>
-
-                    <button type="button" class="copy-gift-btn" data-copy-target="gift-account">Copy IBAN</button>
-                    <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
-                    -->
+                    <p class="gifts-note" data-i18n="giftsNote">Links may contain affiliate links.</p>
                 </div>
 
             </div>
@@ -302,11 +291,143 @@
     <!-- ==================== FOOTER ==================== -->
     <footer class="site-footer">
         <div class="footer-container">
-            <p class="footer-title">We can’t wait to see you!</p>
-            <p class="footer-names">Paul &amp; Rakshya</p>
+            <p class="footer-title" data-i18n="signOff">We can’t wait to see you!</p>
+            <p class="footer-names" data-i18n="names">Paul &amp; Rakshya</p>
         </div>
     </footer>
 
+    <script>
+        const TRANSLATIONS = {
+            en: {
+                pageTitle: "Wedding of Rakshya & Paul",
+                metaDescription: "Join Rakshya and Paul for their wedding on Friday, January 15, 2027 in Mainz. Find the schedule, location and RSVP here.",
+                ogTitle: "Wedding of Rakshya & Paul",
+                ogDescription: "Friday, January 15, 2027 · Mainz. We'd love to celebrate with you.",
+                navIntro: "Intro",
+                tagline: "We're getting married",
+                title: "Wedding of Rakshya and Paul",
+                date: "Friday, January 15, 2027",
+                welcomeHeading: "Welcome",
+                welcomeSub: "We're getting married – and you're invited!",
+                welcomeBody: "On Friday, January 15, 2027, we'd love to celebrate this special day with you. We're so excited to see you and share a celebration none of us will forget.",
+                scheduleHeading: "Schedule & Locations",
+                venueName: "Zeitlos am Proviant Magazin",
+                venueAddress: "Schillerstraße 11A, 55116 Mainz",
+                venueTime: "Friday, January 15, 2027 · 15:00 – 20:00",
+                rsvpHeading: "RSVP",
+                rsvpPrompt: "Please let us know if you'll be there and who you're bringing.",
+                nameLabel: "Your Name",
+                namePlaceholder: "First and last name",
+                attendanceLabel: "Will you be there?",
+                attendingYes: "Yes, I'll be there",
+                attendingNo: "No, sorry",
+                adultsLabel: "Adult guests",
+                adultsHint: "age 18+",
+                childrenLabel: "Child guests",
+                childrenHint: "up to age 17",
+                mealLabel: "Meal preference",
+                mealPlaceholder: "Please select…",
+                mealNone: "No preference",
+                mealVegetarian: "Vegetarian",
+                mealVegan: "Vegan",
+                submitBtn: "Submit",
+                giftsHeading: "Gifts",
+                giftsBody: "Want to give us a gift? Just pick something from our gift list and reserve it – that way nothing gets bought twice.",
+                noWishes: "No wishes yet",
+                giftsNote: "Links may contain affiliate links.",
+                signOff: "We can’t wait to see you!",
+                names: "Paul & Rakshya"
+            },
+            de: {
+                pageTitle: "Hochzeit von Rakshya & Paul",
+                metaDescription: "Feiert mit Rakshya und Paul am Freitag, den 15. Januar 2027 in Mainz. Hier findet ihr Ablauf, Ort und Zusage.",
+                ogTitle: "Hochzeit von Rakshya & Paul",
+                ogDescription: "Freitag, 15. Januar 2027 · Mainz. Wir freuen uns darauf, mit euch zu feiern.",
+                navIntro: "Start",
+                tagline: "Wir heiraten",
+                title: "Hochzeit von Rakshya und Paul",
+                date: "Freitag, 15. Januar 2027",
+                welcomeHeading: "Willkommen",
+                welcomeSub: "Wir heiraten – und du bist eingeladen!",
+                welcomeBody: "Am Freitag, den 15. Januar 2027, möchten wir diesen besonderen Tag mit euch feiern. Wir freuen uns riesig darauf, euch zu sehen und einen unvergesslichen Tag zu teilen.",
+                scheduleHeading: "Ablauf & Orte",
+                venueName: "Zeitlos am Proviant Magazin",
+                venueAddress: "Schillerstraße 11A, 55116 Mainz",
+                venueTime: "Freitag, 15. Januar 2027 · 15:00 – 20:00",
+                rsvpHeading: "Zusage",
+                rsvpPrompt: "Bitte gebt uns Bescheid, ob ihr dabei seid und wen ihr mitbringt.",
+                nameLabel: "Dein Name",
+                namePlaceholder: "Vor- und Nachname",
+                attendanceLabel: "Bist du dabei?",
+                attendingYes: "Ja, ich bin dabei",
+                attendingNo: "Nein, leider nicht",
+                adultsLabel: "Erwachsene",
+                adultsHint: "ab 18 Jahren",
+                childrenLabel: "Kinder",
+                childrenHint: "bis 17 Jahre",
+                mealLabel: "Essenswunsch",
+                mealPlaceholder: "Bitte wählen…",
+                mealNone: "Keine Präferenz",
+                mealVegetarian: "Vegetarisch",
+                mealVegan: "Vegan",
+                submitBtn: "Absenden",
+                giftsHeading: "Geschenke",
+                giftsBody: "Ihr möchtet uns etwas schenken? Sucht euch einfach etwas von unserer Wunschliste aus und reserviert es – so wird nichts doppelt gekauft.",
+                noWishes: "Noch keine Wünsche",
+                giftsNote: "Links können Affiliate-Links enthalten.",
+                signOff: "Wir freuen uns schon sehr auf euch!",
+                names: "Paul & Rakshya"
+            }
+        };
+
+        function setMeta(selector, value) {
+            const el = document.querySelector(selector);
+            if (el && value !== undefined) el.setAttribute("content", value);
+        }
+
+        function setLang(lang) {
+            const target = TRANSLATIONS[lang] ? lang : "en";
+            const dict = TRANSLATIONS[target];
+
+            document.querySelectorAll("[data-i18n]").forEach((el) => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key] !== undefined) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+                const key = el.getAttribute("data-i18n-placeholder");
+                if (dict[key] !== undefined) el.placeholder = dict[key];
+            });
+
+            document.documentElement.lang = target;
+            setMeta('meta[name="description"]', dict.metaDescription);
+            setMeta('meta[property="og:title"]', dict.ogTitle);
+            setMeta('meta[property="og:description"]', dict.ogDescription);
+
+            document.getElementById("btn-en")?.classList.toggle("active", target === "en");
+            document.getElementById("btn-de")?.classList.toggle("active", target === "de");
+            localStorage.setItem("siteLang", target);
+            dismissBanner();
+            document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: target } }));
+        }
+
+        function dismissBanner() {
+            const banner = document.getElementById("lang-banner");
+            if (banner) banner.hidden = true;
+        }
+
+        (function initLang() {
+            const saved = localStorage.getItem("siteLang");
+            if (saved && TRANSLATIONS[saved]) {
+                setLang(saved);
+                return;
+            }
+            if (navigator.language && navigator.language.toLowerCase().startsWith("de")) {
+                const banner = document.getElementById("lang-banner");
+                if (banner) banner.hidden = false;
+            }
+        })();
+    </script>
     <script src="script.js" defer></script>
 </body>
 </html>
