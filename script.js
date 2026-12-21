@@ -9,15 +9,15 @@ const CONFIG = {
     navRevealDelay: 300
 };
 
-const MS_PER_DAY = 1000 * 60 * 60 * 24;
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
-const JS_MESSAGES = {
+const MESSAGES = {
     en: {
         sending: "Sending…",
         attendingYes: "Yes, I will be there",
         attendingNo: "Sorry, I can't make it",
-        rsvpSuccessYes: (name) => `Thank you, ${name}! Your RSVP has been received. We can't wait to celebrate with you!`,
-        rsvpSuccessNo: (name) => `Thank you for letting us know, ${name}. You will be missed!`,
+        successYes: (name) => `Thank you, ${name}! Your RSVP has been received. We can't wait to celebrate with you!`,
+        successNo: (name) => `Thank you for letting us know, ${name}. You will be missed!`,
         fallbackPrefix: "Could not send automatically. ",
         fallbackLink: "Click here to send via email",
         mailtoName: "Name",
@@ -25,8 +25,6 @@ const JS_MESSAGES = {
         mailtoAdults: "Adults (18+)",
         mailtoChildren: "Children (0-17)",
         mailtoMeal: "Meal Preference",
-        copied: "Copied to clipboard!",
-        copyFailed: "Unable to copy automatically.",
         daysLeft: (n) => `${n} days to go`,
         oneDayLeft: "1 day to go",
         today: "Today is the day!",
@@ -36,8 +34,8 @@ const JS_MESSAGES = {
         sending: "Wird gesendet…",
         attendingYes: "Ja, ich bin dabei",
         attendingNo: "Schade, ich kann leider nicht",
-        rsvpSuccessYes: (name) => `Danke, ${name}! Deine Zusage ist angekommen. Wir freuen uns riesig darauf, mit dir zu feiern!`,
-        rsvpSuccessNo: (name) => `Danke für deine Rückmeldung, ${name}. Du wirst vermisst!`,
+        successYes: (name) => `Danke, ${name}! Deine Zusage ist angekommen. Wir freuen uns riesig darauf, mit dir zu feiern!`,
+        successNo: (name) => `Danke für deine Rückmeldung, ${name}. Du wirst vermisst!`,
         fallbackPrefix: "Automatisches Senden fehlgeschlagen. ",
         fallbackLink: "Hier klicken, um per E-Mail zu senden",
         mailtoName: "Name",
@@ -45,8 +43,6 @@ const JS_MESSAGES = {
         mailtoAdults: "Erwachsene (18+)",
         mailtoChildren: "Kinder (0-17)",
         mailtoMeal: "Essenswunsch",
-        copied: "In die Zwischenablage kopiert!",
-        copyFailed: "Automatisches Kopieren nicht möglich.",
         daysLeft: (n) => `Noch ${n} Tage`,
         oneDayLeft: "Noch 1 Tag",
         today: "Heute ist der große Tag!",
@@ -54,43 +50,32 @@ const JS_MESSAGES = {
     }
 };
 
-function t() {
-    let saved = null;
-    try {
-        saved = localStorage.getItem("siteLang");
-    } catch (e) {
-        /* storage blocked (private mode): fall back to the page language */
-    }
-
-    const lang = document.documentElement.lang || saved || "en";
-    return JS_MESSAGES[lang.toLowerCase().startsWith("de") ? "de" : "en"];
-}
+/* Messages for the language currently set on <html> */
+const getMessages = () => MESSAGES[document.documentElement.lang] || MESSAGES.en;
 
 document.addEventListener("DOMContentLoaded", () => {
     initSideNavigation();
     initRsvpForm();
-    initGiftCopyButton();
     initCountdown();
 });
 
 function initSideNavigation() {
     const sideNav = document.querySelector(".side-nav");
     const sections = document.querySelectorAll("section[id]");
-    const navLinks = document.querySelectorAll(".side-nav a");
     if (!sideNav || !sections.length) return;
 
+    const navLinks = sideNav.querySelectorAll("a");
     let ticking = false;
     let revealTimer = null;
 
     const update = () => {
         const activationPoint = window.innerHeight * 0.35;
         let current = sections[0];
-        sections.forEach((s) => {
-            if (s.getBoundingClientRect().top <= activationPoint) current = s;
+        sections.forEach((section) => {
+            if (section.getBoundingClientRect().top <= activationPoint) current = section;
         });
 
-        const showNav = current.id !== "intro";
-        if (!showNav) {
+        if (current.id === "intro") {
             clearTimeout(revealTimer);
             revealTimer = null;
             sideNav.classList.remove("show");
@@ -112,10 +97,9 @@ function initSideNavigation() {
     };
 
     const requestUpdate = () => {
-        if (!ticking) {
-            ticking = true;
-            requestAnimationFrame(update);
-        }
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
     };
 
     window.addEventListener("scroll", requestUpdate, { passive: true });
@@ -126,25 +110,23 @@ function initSideNavigation() {
 function initRsvpForm() {
     const form = document.querySelector("#rsvp-form");
     const details = document.querySelector("#attending-details");
-    if (!form || !details) return;
+    const feedback = document.querySelector("#rsvp-feedback");
+    if (!form || !details || !feedback) return;
 
     const nameInput = form.querySelector("#guest-name");
     const adultInput = form.querySelector("#adult-guests");
     const childInput = form.querySelector("#child-guests");
     const mealSelect = form.querySelector("#meal-preference");
     const submitBtn = form.querySelector(".rsvp-submit");
-    const feedback = document.querySelector("#rsvp-feedback");
     const radios = form.querySelectorAll('input[name="attending"]');
+    const yesRadio = form.querySelector('input[value="yes"]');
 
+    /* Disabled fields are skipped by validation, so hidden values can't block submit */
     const setAttending = (isAttending) => {
         details.classList.toggle("hidden", !isAttending);
-        adultInput.required = isAttending;
-        mealSelect.required = isAttending;
+        [adultInput, childInput, mealSelect].forEach((el) => (el.disabled = !isAttending));
+        adultInput.required = mealSelect.required = isAttending;
     };
-
-    radios.forEach((radio) => {
-        radio.addEventListener("change", (e) => setAttending(e.target.value === "yes"));
-    });
 
     const showFeedback = (message, state) => {
         feedback.className = `rsvp-feedback is-${state}`;
@@ -152,32 +134,35 @@ function initRsvpForm() {
     };
 
     const showMailtoFallback = (subject, body) => {
-        const msg = t();
+        const msg = getMessages();
         const link = document.createElement("a");
         link.href = `mailto:${CONFIG.hostEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         link.textContent = msg.fallbackLink;
-        feedback.className = "rsvp-feedback is-error";
-        feedback.textContent = msg.fallbackPrefix;
+        showFeedback(msg.fallbackPrefix, "error");
         feedback.append(link, ".");
     };
 
+    radios.forEach((radio) =>
+        radio.addEventListener("change", () => setAttending(radio.value === "yes"))
+    );
+    setAttending(yesRadio.checked);
+
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
-        const msg = t();
-        const guestName = nameInput.value.trim();
-        const isAttending = form.querySelector('input[name="attending"]:checked')?.value === "yes";
 
+        const msg = getMessages();
+        const guestName = nameInput.value.trim();
+        const isAttending = yesRadio.checked;
         const adults = isAttending ? adultInput.value : "0";
-        const children = isAttending ? childInput.value : "0";
+        const children = isAttending ? childInput.value || "0" : "0";
         const meal = isAttending ? mealSelect.options[mealSelect.selectedIndex].text : "N/A";
-        const attendingLabel = isAttending ? msg.attendingYes : msg.attendingNo;
+        const attending = isAttending ? msg.attendingYes : msg.attendingNo;
         const subject = `Wedding RSVP: ${guestName} (${isAttending ? "Attending" : "Not Attending"})`;
 
         const originalLabel = submitBtn.textContent;
         submitBtn.disabled = true;
         submitBtn.textContent = msg.sending;
-        feedback.className = "rsvp-feedback";
-        feedback.textContent = "";
+        showFeedback("", "pending");
 
         try {
             const response = await fetch(CONFIG.formEndpoint, {
@@ -188,7 +173,7 @@ function initRsvpForm() {
                     subject,
                     from_name: `${CONFIG.siteName} RSVP`,
                     name: guestName,
-                    attending: attendingLabel,
+                    attending,
                     adult_guests: adults,
                     child_guests: children,
                     meal_preference: meal
@@ -198,10 +183,7 @@ function initRsvpForm() {
             const result = await response.json();
             if (!result.success) throw new Error(result.message || "Submission failed");
 
-            showFeedback(
-                isAttending ? msg.rsvpSuccessYes(guestName) : msg.rsvpSuccessNo(guestName),
-                "success"
-            );
+            showFeedback((isAttending ? msg.successYes : msg.successNo)(guestName), "success");
             form.reset();
             setAttending(false);
         } catch {
@@ -209,7 +191,7 @@ function initRsvpForm() {
                 subject,
                 [
                     `${msg.mailtoName}: ${guestName}`,
-                    `${msg.mailtoAttending}: ${attendingLabel}`,
+                    `${msg.mailtoAttending}: ${attending}`,
                     `${msg.mailtoAdults}: ${adults}`,
                     `${msg.mailtoChildren}: ${children}`,
                     `${msg.mailtoMeal}: ${meal}`
@@ -222,35 +204,14 @@ function initRsvpForm() {
     });
 }
 
-function initGiftCopyButton() {
-    const copyBtn = document.querySelector(".copy-gift-btn");
-    const copyFeedback = document.querySelector("#copy-feedback");
-    if (!copyBtn || !copyFeedback) return;
-
-    copyBtn.addEventListener("click", async () => {
-        const msg = t();
-        const text = document.getElementById(copyBtn.dataset.copyTarget)?.textContent.trim();
-        if (!text) return;
-
-        try {
-            await navigator.clipboard.writeText(text);
-            copyFeedback.textContent = msg.copied;
-        } catch {
-            copyFeedback.textContent = msg.copyFailed;
-        }
-
-        setTimeout(() => { copyFeedback.textContent = ""; }, 2500);
-    });
-}
-
 function initCountdown() {
     const countdown = document.querySelector(".countdown");
     if (!countdown) return;
 
     const render = () => {
-        const msg = t();
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const msg = getMessages();
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
         const daysLeft = Math.round((CONFIG.weddingDate - today) / MS_PER_DAY);
 
         if (daysLeft > 1) countdown.textContent = msg.daysLeft(daysLeft);
@@ -261,5 +222,5 @@ function initCountdown() {
 
     render();
     document.addEventListener("langchange", render);
-    setInterval(render, 1000 * 60 * 60);
+    setInterval(render, 60 * 60 * 1000);
 }
