@@ -165,6 +165,7 @@ If you prefer to write the config yourself, create `wrangler.jsonc` next to the
 
 Set `compatibility_date` to the day you set the project up.
 
+### I strongly suggestg using option as it more easier and convinent
 ### Option B: deploy from GitHub
 
 1. Push the project (with `public/` and `wrangler.jsonc`) to a GitHub repository.
