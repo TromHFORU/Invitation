@@ -7,7 +7,8 @@ const CONFIG = {
     formEndpoint: "https://api.web3forms.com/submit",
     siteName: "Wedding of Rakshya & Paul",
     weddingDate: new Date(2027, 0, 15),
-    navRevealDelay: 300
+    navRevealDelay: 300,
+    maxGuests: 4
 };
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -17,27 +18,39 @@ const MESSAGES = {
         sending: "Sending…",
         yes: "Yes",
         no: "No",
+
         pickGuest: "Please select Adult, Child or both.",
+
+        maxAdults: "You can't bring more than 4 additional adults.",
+        maxChildren: "You can't bring more than 4 children.",
+
         guestName: "Guest name",
         childAge: "Age of child",
         childAgeLabel: "Child",
+
         mailtoGuestNames: "Guest names",
         mailtoChildAges: "Children's ages",
         mailtoRemarks: "Remarks",
         mailtoAllergies: "Allergies/dietary restrictions",
         mailtoBringing: "Bringing partner/family",
+
         attendingYes: "Yes, I will be there",
         attendingNo: "Sorry, I can't make it",
+
         successYes: name =>
             `Thank you, ${name}! Your RSVP has been received. We can't wait to celebrate with you!`,
+
         successNo: name =>
             `Thank you for letting us know, ${name}. You will be missed!`,
+
         fallbackPrefix: "Could not send automatically. ",
         fallbackLink: "Click here to send via email",
+
         mailtoName: "Name",
         mailtoAttending: "Attending",
         mailtoAdults: "Adults (18+)",
         mailtoChildren: "Children (0-17)",
+
         daysLeft: n => `${n} days to go`,
         oneDayLeft: "1 day to go",
         today: "Today is the day!",
@@ -48,27 +61,39 @@ const MESSAGES = {
         sending: "Wird gesendet…",
         yes: "Ja",
         no: "Nein",
+
         pickGuest: "Bitte Erwachsene(r), Kind oder beides auswählen.",
+
+        maxAdults: "Du kannst nicht mehr als 4 zusätzliche Erwachsene mitbringen.",
+        maxChildren: "Du kannst nicht mehr als 4 Kinder mitbringen.",
+
         guestName: "Name des Gastes",
         childAge: "Alter des Kindes",
         childAgeLabel: "Kind",
+
         mailtoGuestNames: "Namen der Gäste",
         mailtoChildAges: "Alter der Kinder",
         mailtoRemarks: "Anmerkungen",
         mailtoAllergies: "Allergien/Ernährungseinschränkungen",
         mailtoBringing: "Begleitung/Familie",
+
         attendingYes: "Ja, ich bin dabei",
         attendingNo: "Schade, ich kann leider nicht",
+
         successYes: name =>
             `Danke, ${name}! Deine Zusage ist angekommen. Wir freuen uns riesig darauf, mit dir zu feiern!`,
+
         successNo: name =>
             `Danke für deine Rückmeldung, ${name}. Du wirst vermisst!`,
+
         fallbackPrefix: "Automatisches Senden fehlgeschlagen. ",
         fallbackLink: "Hier klicken, um per E-Mail zu senden",
+
         mailtoName: "Name",
         mailtoAttending: "Teilnahme",
         mailtoAdults: "Erwachsene (18+)",
         mailtoChildren: "Kinder (0-17)",
+
         daysLeft: n => `Noch ${n} Tage`,
         oneDayLeft: "Noch 1 Tag",
         today: "Heute ist der große Tag!",
@@ -78,6 +103,7 @@ const MESSAGES = {
 
 const getMessages = () =>
     MESSAGES[document.documentElement.lang] || MESSAGES.en;
+
 
 document.addEventListener("DOMContentLoaded", () => {
     initSideNavigation();
@@ -91,6 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
 ===================================================== */
 
 function initSideNavigation() {
+
     const sideNav = document.querySelector(".side-nav");
     const sections = document.querySelectorAll("section[id]");
 
@@ -102,6 +129,7 @@ function initSideNavigation() {
     let revealTimer = null;
 
     const update = () => {
+
         const activationPoint = window.innerHeight * 0.35;
         let current = sections[0];
 
@@ -112,13 +140,17 @@ function initSideNavigation() {
         });
 
         if (current.id === "intro") {
+
             clearTimeout(revealTimer);
             revealTimer = null;
+
             sideNav.classList.remove("show");
+
         } else if (
             !sideNav.classList.contains("show") &&
             revealTimer === null
         ) {
+
             revealTimer = setTimeout(() => {
                 sideNav.classList.add("show");
                 revealTimer = null;
@@ -126,6 +158,7 @@ function initSideNavigation() {
         }
 
         navLinks.forEach(link => {
+
             const active =
                 link.getAttribute("href") === `#${current.id}`;
 
@@ -142,6 +175,7 @@ function initSideNavigation() {
     };
 
     const requestUpdate = () => {
+
         if (ticking) return;
 
         ticking = true;
@@ -202,19 +236,95 @@ function initRsvpForm() {
     const remarksInput = $("#remarks");
 
     if (
-        !nameInput || !submitBtn || !adultCount ||
-        !childCount || !adultNames || !childAges
+        !nameInput ||
+        !submitBtn ||
+        !attendingYes ||
+        !bringingYes ||
+        !adultBox ||
+        !childBox ||
+        !adultCount ||
+        !childCount ||
+        !adultNames ||
+        !childAges ||
+        !allergyYes ||
+        !allergyText ||
+        !remarksInput
     ) {
         console.error("Some RSVP form elements are missing.");
         return;
     }
 
+
+    /* -------------------------------------------------
+       GUEST LIMITS
+    ------------------------------------------------- */
+
+    adultCount.min = "1";
+    adultCount.max = String(CONFIG.maxGuests);
+
+    childCount.min = "1";
+    childCount.max = String(CONFIG.maxGuests);
+
+
+    /* -------------------------------------------------
+       SHOW / HIDE ELEMENTS
+    ------------------------------------------------- */
+
     const toggle = (selector, visible) => {
+
         const element = $(selector);
 
         if (element) {
             element.classList.toggle("hidden", !visible);
         }
+    };
+
+
+    /* -------------------------------------------------
+       FEEDBACK
+    ------------------------------------------------- */
+
+    let feedbackType = "";
+
+    const showFeedback = (message, state) => {
+
+        feedback.className = `rsvp-feedback is-${state}`;
+        feedback.textContent = message;
+
+        feedbackType = state;
+    };
+
+
+    /* -------------------------------------------------
+       GUEST COUNT VALIDATION
+    ------------------------------------------------- */
+
+    const validateGuestCounts = (hasAdult, hasChild) => {
+
+        const msg = getMessages();
+
+        const adults = Number(adultCount.value);
+        const children = Number(childCount.value);
+
+        if (
+            hasAdult &&
+            adultCount.value !== "" &&
+            adults > CONFIG.maxGuests
+        ) {
+            showFeedback(msg.maxAdults, "error");
+            return false;
+        }
+
+        if (
+            hasChild &&
+            childCount.value !== "" &&
+            children > CONFIG.maxGuests
+        ) {
+            showFeedback(msg.maxChildren, "error");
+            return false;
+        }
+
+        return true;
     };
 
 
@@ -227,10 +337,10 @@ function initRsvpForm() {
         const msg = getMessages();
 
         const count = visible
-            ? Math.min(4, Math.max(
-                0,
-                parseInt(adultCount.value, 10) || 0
-            ))
+            ? Math.min(
+                CONFIG.maxGuests,
+                Math.max(0, parseInt(adultCount.value, 10) || 0)
+            )
             : 0;
 
         while (adultNames.children.length > count) {
@@ -260,6 +370,7 @@ function initRsvpForm() {
         }
 
         [...adultNames.children].forEach((row, i) => {
+
             row.querySelector("label").textContent =
                 `${msg.guestName} ${i + 1}`;
         });
@@ -275,10 +386,10 @@ function initRsvpForm() {
         const msg = getMessages();
 
         const count = visible
-            ? Math.min(4, Math.max(
-                0,
-                parseInt(childCount.value, 10) || 0
-            ))
+            ? Math.min(
+                CONFIG.maxGuests,
+                Math.max(0, parseInt(childCount.value, 10) || 0)
+            )
             : 0;
 
         while (childAges.children.length > count) {
@@ -311,6 +422,7 @@ function initRsvpForm() {
         }
 
         [...childAges.children].forEach((row, i) => {
+
             row.querySelector("label").textContent =
                 `${msg.childAge} ${i + 1} (${msg.childAgeLabel})`;
         });
@@ -372,19 +484,20 @@ function initRsvpForm() {
         childCount.required = hasChild;
 
         renderChildAges(hasChild);
+
+
+        // Validate counts
+        const valid = validateGuestCounts(hasAdult, hasChild);
+
+        if (valid && feedbackType === "error") {
+            showFeedback("", "pending");
+        }
     };
 
 
     /* -------------------------------------------------
-       FEEDBACK
+       EMAIL FALLBACK
     ------------------------------------------------- */
-
-    const showFeedback = (message, state) => {
-
-        feedback.className = `rsvp-feedback is-${state}`;
-        feedback.textContent = message;
-    };
-
 
     const showMailtoFallback = (subject, body) => {
 
@@ -412,7 +525,9 @@ function initRsvpForm() {
     adultCount.addEventListener("input", sync);
     childCount.addEventListener("input", sync);
 
-    document.addEventListener("langchange", sync);
+    document.addEventListener("langchange", () => {
+        sync();
+    });
 
     sync();
 
@@ -437,8 +552,27 @@ function initRsvpForm() {
         const hasAdult = isBringing && adultBox.checked;
         const hasChild = isBringing && childBox.checked;
 
+
+        // Validate guest selection
         if (isBringing && !hasAdult && !hasChild) {
+
             showFeedback(msg.pickGuest, "error");
+            return;
+        }
+
+
+        // Validate maximum guest counts
+        if (!validateGuestCounts(hasAdult, hasChild)) {
+            return;
+        }
+
+
+        // Validate required guest counts
+        if (
+            (hasAdult && (!adultCount.value || Number(adultCount.value) < 1)) ||
+            (hasChild && (!childCount.value || Number(childCount.value) < 1))
+        ) {
+            showFeedback("Please enter a valid guest count.", "error");
             return;
         }
 
@@ -549,7 +683,7 @@ function initRsvpForm() {
             }
 
 
-            /* SUCCESS: REPLACE FORM WITH THANK YOU MESSAGE */
+            // SUCCESS: REPLACE FORM WITH THANK YOU MESSAGE
 
             const successMessage = isAttending
                 ? msg.successYes(guestName)
