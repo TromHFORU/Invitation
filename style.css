@@ -62,13 +62,12 @@ a { color: inherit; }
 .welcome-message { max-width: 620px; margin: 0 auto; color: var(--text); font-size: clamp(16px, 2vw, 20px); line-height: 1.8; }
 .schedule-section { padding: 48px 24px 65px; text-align: center; }
 .schedule-list { margin: 0; padding: 0; list-style: none; }
-.schedule-location { margin: 0; font: 400 clamp(23px, 5vw, 30px)/1.5 var(--display); }
-.location-link { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-left: 10px; vertical-align: middle; border: 1px solid var(--border); border-radius: 50%; color: var(--muted); }
+.schedule-location { margin: 0; color: var(--text-soft); font: 400 1rem/1.75 var(--sans); }
+.location-link { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-left: 8px; vertical-align: middle; border: 1px solid var(--border); border-radius: 50%; color: var(--muted); }
 .location-link svg { width: 16px; height: 16px; }
 .location-link:hover { background: #f5f5f4; color: var(--accent); }
 .schedule-time + .schedule-location { margin-top: 20px; }
-.schedule-time strong, .schedule-location strong { color: var(--ink); font: 600 .95rem/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
-.schedule-location strong { margin-right: .5em; font-size: .5em; vertical-align: .2em; }
+.schedule-time strong, .schedule-location strong { color: var(--ink); font-family: var(--sans); font-size: 1em; font-weight: 600; }
 .schedule-address, .schedule-time { margin: 4px 0 0; color: var(--text-soft); line-height: 1.75; }
 
 /* RSVP */
