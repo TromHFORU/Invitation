@@ -211,10 +211,28 @@
                                 </div>
 
                                 <!-- Shown only when Child is selected -->
-                                <div id="child-group" class="form-group hidden">
-                                    <label for="child-count" data-i18n="childCountLabel">Total children</label>
-                                    <input type="number" id="child-count" name="child_count" min="1" max="4" step="1" value="1" inputmode="numeric">
-                                </div>
+                                <!-- Shown only when Child is selected -->
+<div id="child-group" class="form-group hidden">
+
+    <label for="child-count" data-i18n="childCountLabel">
+        Total children
+    </label>
+
+    <input
+        type="number"
+        id="child-count"
+        name="child_count"
+        min="1"
+        max="4"
+        step="1"
+        value="1"
+        inputmode="numeric"
+    >
+
+    <!-- JavaScript generates one age field per child -->
+    <div id="child-ages" class="bringing-details"></div>
+
+</div>
                             </div>
 
                             <!-- <div class="form-group">
