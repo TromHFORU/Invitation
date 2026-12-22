@@ -16,55 +16,49 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Shared heart icon, reused throughout the page via <use> -->
+    <!-- Shared heart icon, reused via <use> -->
     <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <symbol id="icon-heart" viewBox="0 0 24 24">
             <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
         </symbol>
     </svg>
 
-    <!-- Subtle top-right language toggle -->
     <div class="lang-toggle" role="group" aria-label="Language switcher">
         <button type="button" onclick="setLang('en')" id="btn-en" class="active">EN</button>
         <span aria-hidden="true">|</span>
         <button type="button" onclick="setLang('de')" id="btn-de">DE</button>
     </div>
 
-    <!-- Auto-detect German suggestion banner (hidden by default) -->
-    <div id="lang-banner" class="lang-banner" role="region" aria-label="Language suggestion" hidden>
+    <!-- German suggestion banner (shown only for German browsers) -->
+    <div id="lang-banner" class="lang-banner" role="region" aria-label="Sprachvorschlag" lang="de" hidden>
         <span>Möchtest du diese Seite auf Deutsch sehen?</span>
         <button type="button" class="lang-banner-switch" onclick="setLang('de')">Auf Deutsch wechseln</button>
-        <button type="button" class="lang-banner-close" onclick="dismissBanner()" aria-label="Close">×</button>
+        <button type="button" class="lang-banner-close" onclick="dismissBanner()" aria-label="Schließen">×</button>
     </div>
 
     <nav class="side-nav" aria-label="Page sections">
         <a href="#intro" data-i18n="navIntro">Intro</a>
-        <a href="#welcome" class="active" data-i18n="welcomeHeading">Welcome</a>
+        <a href="#welcome" data-i18n="welcomeHeading">Welcome</a>
         <a href="#schedule" data-i18n="scheduleHeading">Schedule &amp; Locations</a>
         <a href="#rsvp" data-i18n="rsvpHeading">RSVP</a>
     </nav>
 
     <main>
 
-        <!-- ==================== INTRO ==================== -->
+        <!-- INTRO -->
         <section id="intro">
             <div class="hero-content">
-
                 <div class="hero-top">
                     <div class="couple-logo" aria-hidden="true">
                         P
-                        <svg class="small-heart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <use href="#icon-heart"/>
-                        </svg>
+                        <svg class="small-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-heart"/></svg>
                         R
                     </div>
-
                     <div class="hero-subtitle">
                         <span data-i18n="tagline">We're getting married</span>
                         <span class="subtitle-line"></span>
@@ -75,117 +69,75 @@
 
                 <div class="heart-divider hero-divider" aria-hidden="true">
                     <span></span>
-                    <svg class="main-heart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <use href="#icon-heart"/>
-                    </svg>
+                    <svg class="main-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-heart"/></svg>
                     <span></span>
                 </div>
 
                 <time class="wedding-date" datetime="2027-01-15">
-                    <svg class="calendar-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M8 2v4"/>
-                        <path d="M16 2v4"/>
+                    <svg class="calendar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>
                         <rect width="18" height="18" x="3" y="4" rx="2"/>
-                        <path d="M3 10h18"/>
-                        <path d="M8 14h.01"/>
-                        <path d="M12 14h.01"/>
-                        <path d="M16 14h.01"/>
-                        <path d="M8 18h.01"/>
-                        <path d="M12 18h.01"/>
-                        <path d="M16 18h.01"/>
                     </svg>
                     <span data-i18n="date">Friday, January 15, 2027</span>
                 </time>
 
                 <span class="countdown"></span>
-
             </div>
 
-            <a href="#welcome" class="scroll-down" aria-label="Scroll to the Welcome section">
-                <span></span>
-            </a>
+            <a href="#welcome" class="scroll-down" aria-label="Scroll to the Welcome section"><span></span></a>
         </section>
 
-
-        <!-- ==================== WELCOME ==================== -->
+        <!-- WELCOME -->
         <section id="welcome" class="welcome-section">
             <div class="welcome-content">
-
                 <h2 class="section-title" data-i18n="welcomeHeading">Welcome</h2>
-
                 <div class="heart-divider" aria-hidden="true">
                     <span></span>
-                    <svg class="divider-heart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <use href="#icon-heart"/>
-                    </svg>
+                    <svg class="divider-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-heart"/></svg>
                     <span></span>
                 </div>
-
-                <p class="welcome-message" data-i18n="welcomeSub">We're getting married – and you're invited!</p>
-                <p class="welcome-message" data-i18n="welcomeBody">On Friday, January 15, 2027, we'd love to celebrate this special day with you. We're so excited to see you and share a celebration none of us will forget.</p>
-
+                <p class="welcome-message" data-i18n="welcomeBody">We cordially invite you to celebrate our marriage on Friday, January 15, 2027. Your presence would add to the joy of our celebration.</p>
             </div>
         </section>
 
-
-        <!-- ==================== SCHEDULE ==================== -->
+        <!-- SCHEDULE -->
         <section id="schedule" class="schedule-section">
             <div class="schedule-container">
-
-                <div class="schedule-header">
-                    <h2 class="section-title" data-i18n="scheduleHeading">Schedule &amp; Locations</h2>
-
-                    <div class="heart-divider" aria-hidden="true">
-                        <span></span>
-                        <svg class="divider-heart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <use href="#icon-heart"/>
-                        </svg>
-                        <span></span>
-                    </div>
+                <h2 class="section-title" data-i18n="scheduleHeading">Schedule &amp; Locations</h2>
+                <div class="heart-divider" aria-hidden="true">
+                    <span></span>
+                    <svg class="divider-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-heart"/></svg>
+                    <span></span>
                 </div>
 
                 <ol class="schedule-list">
-                    <li class="schedule-item">
-                        <div class="schedule-details">
-
-                            <h3 class="schedule-location">
-                                <span data-i18n="venueName">Zeitlos am Proviant Magazin</span>
-                                <a class="location-link"
-                                   href="https://www.google.com/maps/search/?api=1&amp;query=Zeitlos+am+Proviant+Magazin%2C+Schillerstra%C3%9Fe+11A%2C+55116+Mainz"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   aria-label="Open Zeitlos am Proviant Magazin in Google Maps"
-                                   title="Open in Google Maps">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/>
-                                        <path d="M15 5.764v15"/>
-                                        <path d="M9 3.236v15"/>
-                                    </svg>
-                                </a>
-                            </h3>
-
-                            <p class="schedule-address" data-i18n="venueAddress">Schillerstraße 11A, 55116 Mainz</p>
-                            <p class="schedule-time" data-i18n="venueTime">Friday, January 15, 2027 · 15:00 – 20:00</p>
-
-                        </div>
+                    <li class="schedule-details">
+                        <h3 class="schedule-location">
+                            Zeitlos am Proviant Magazin
+                            <a class="location-link"
+                               href="https://www.google.com/maps/search/?api=1&amp;query=Zeitlos+am+Proviant+Magazin%2C+Schillerstra%C3%9Fe+11A%2C+55116+Mainz"
+                               target="_blank" rel="noopener noreferrer"
+                               aria-label="Open Zeitlos am Proviant Magazin in Google Maps"
+                               title="Open in Google Maps">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0zM15 5.764v15M9 3.236v15"/>
+                                </svg>
+                            </a>
+                        </h3>
+                        <p class="schedule-address">Schillerstraße 11A, 55116 Mainz</p>
+                        <p class="schedule-time" data-i18n="venueTime">Friday, January 15, 2027 · 15:00 – 20:00</p>
                     </li>
                 </ol>
-
             </div>
         </section>
 
-
-        <!-- ==================== RSVP ==================== -->
+        <!-- RSVP -->
         <section id="rsvp" class="rsvp-section">
             <div class="rsvp-container">
-
                 <h2 class="section-title" data-i18n="rsvpHeading">RSVP</h2>
-
                 <div class="heart-divider" aria-hidden="true">
                     <span></span>
-                    <svg class="divider-heart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <use href="#icon-heart"/>
-                    </svg>
+                    <svg class="divider-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-heart"/></svg>
                     <span></span>
                 </div>
 
@@ -215,7 +167,6 @@
 
                         <!-- Shown only when "Yes" is selected -->
                         <div id="attending-details" class="attending-details hidden">
-
                             <div class="guest-grid">
                                 <div class="form-group">
                                     <label for="adult-guests">
@@ -224,7 +175,6 @@
                                     </label>
                                     <input type="number" id="adult-guests" name="adults" min="1" max="10" value="1" inputmode="numeric">
                                 </div>
-
                                 <div class="form-group">
                                     <label for="child-guests">
                                         <span data-i18n="childrenLabel">Child guests</span>
@@ -243,7 +193,6 @@
                                     <option value="vegan" data-i18n="mealVegan">Vegan</option>
                                 </select>
                             </div>
-
                         </div>
 
                         <button type="submit" class="rsvp-submit" data-i18n="submitBtn">Submit</button>
@@ -251,25 +200,24 @@
 
                     <p id="rsvp-feedback" class="rsvp-feedback" aria-live="polite"></p>
                 </div>
-
             </div>
         </section>
 
     </main>
 
-    <!-- ==================== FOOTER ==================== -->
     <footer class="site-footer">
-    <svg class="footer-wave" viewBox="0 0 1440 236" preserveAspectRatio="none" aria-hidden="true">
-        <path fill="#faf7f3" d="M0 12C300 0 520 20 760 12C1000 4 1200 16 1440 8V236H0Z"/>
-        <path fill="#f4ece2" d="M0 24C266 24 454 236 720 236C986 236 1174 24 1440 24V236H0Z"/>
-    </svg>
-    <div class="footer-container">
-        <p class="footer-title" data-i18n="signOff">We can’t wait to see you!</p>
-        <p class="footer-names" data-i18n="names">Paul &amp; Rakshya</p>
-    </div>
-</footer>
+        <svg class="footer-wave" viewBox="0 0 1440 236" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#faf7f3" d="M0 12C300 0 520 20 760 12C1000 4 1200 16 1440 8V236H0Z"/>
+            <path fill="#f4ece2" d="M0 24C266 24 454 236 720 236C986 236 1174 24 1440 24V236H0Z"/>
+        </svg>
+        <div class="footer-container">
+            <p class="footer-title" data-i18n="signOff">We will be pleased to welcome you!</p>
+            <p class="footer-names">Paul &amp; Rakshya</p>
+        </div>
+    </footer>
 
     <script>
+        /* Keep the default English text in the HTML identical to the "en" entries below. */
         const TRANSLATIONS = {
             en: {
                 pageTitle: "Wedding of Rakshya & Paul",
@@ -281,11 +229,8 @@
                 title: "Wedding of Rakshya and Paul",
                 date: "Friday, January 15, 2027",
                 welcomeHeading: "Welcome",
-                welcomeSub: "We're getting married – and you're invited!",
-                welcomeBody: "On Friday, January 15, 2027, we'd love to celebrate this special day with you. We're so excited to see you and share a celebration none of us will forget.",
+                welcomeBody: "We cordially invite you to celebrate our marriage on Friday, January 15, 2027. Your presence would add to the joy of our celebration.",
                 scheduleHeading: "Schedule & Locations",
-                venueName: "Zeitlos am Proviant Magazin",
-                venueAddress: "Schillerstraße 11A, 55116 Mainz",
                 venueTime: "Friday, January 15, 2027 · 15:00 – 20:00",
                 rsvpHeading: "RSVP",
                 rsvpPrompt: "Please let us know if you'll be there and who you're bringing.",
@@ -304,8 +249,7 @@
                 mealVegetarian: "Vegetarian",
                 mealVegan: "Vegan",
                 submitBtn: "Submit",
-                signOff: "We can’t wait to see you!",
-                names: "Paul & Rakshya"
+                signOff: "We will be pleased to welcome you!"
             },
             de: {
                 pageTitle: "Hochzeit von Rakshya & Paul",
@@ -317,11 +261,8 @@
                 title: "Hochzeit von Rakshya und Paul",
                 date: "Freitag, 15. Januar 2027",
                 welcomeHeading: "Willkommen",
-                welcomeSub: "Wir heiraten – und du bist eingeladen!",
-                welcomeBody: "Am Freitag, den 15. Januar 2027, möchten wir diesen besonderen Tag mit euch feiern. Wir freuen uns riesig darauf, euch zu sehen und einen unvergesslichen Tag zu teilen.",
+                welcomeBody: "Wir laden euch herzlich ein, unsere Hochzeit am Freitag, den 15. Januar 2027, mit uns zu feiern. Eure Anwesenheit würde unsere Freude noch größer machen.",
                 scheduleHeading: "Ablauf & Orte",
-                venueName: "Zeitlos am Proviant Magazin",
-                venueAddress: "Schillerstraße 11A, 55116 Mainz",
                 venueTime: "Freitag, 15. Januar 2027 · 15:00 – 20:00",
                 rsvpHeading: "Zusage",
                 rsvpPrompt: "Bitte gebt uns Bescheid, ob ihr dabei seid und wen ihr mitbringt.",
@@ -340,19 +281,14 @@
                 mealVegetarian: "Vegetarisch",
                 mealVegan: "Vegan",
                 submitBtn: "Absenden",
-                signOff: "Wir freuen uns schon sehr auf euch!",
-                names: "Paul & Rakshya"
+                signOff: "Wir freuen uns, euch bei uns willkommen zu heißen!"
             }
         };
 
-        /* Some private-browsing modes block localStorage; fail quietly instead of breaking the page */
+        /* Private-browsing modes may block localStorage; fail quietly */
         const safeStorage = {
-            get(key) {
-                try { return localStorage.getItem(key); } catch (e) { return null; }
-            },
-            set(key, value) {
-                try { localStorage.setItem(key, value); } catch (e) { /* storage unavailable */ }
-            }
+            get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+            set(key, value) { try { localStorage.setItem(key, value); } catch { /* unavailable */ } }
         };
 
         function setMeta(selector, value) {
@@ -365,13 +301,12 @@
             const dict = TRANSLATIONS[target];
 
             document.querySelectorAll("[data-i18n]").forEach((el) => {
-                const key = el.getAttribute("data-i18n");
-                if (dict[key] !== undefined) el.textContent = dict[key];
+                const text = dict[el.dataset.i18n];
+                if (text !== undefined) el.textContent = text;
             });
-
             document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-                const key = el.getAttribute("data-i18n-placeholder");
-                if (dict[key] !== undefined) el.placeholder = dict[key];
+                const text = dict[el.dataset.i18nPlaceholder];
+                if (text !== undefined) el.placeholder = text;
             });
 
             document.documentElement.lang = target;
@@ -379,27 +314,23 @@
             setMeta('meta[property="og:title"]', dict.ogTitle);
             setMeta('meta[property="og:description"]', dict.ogDescription);
 
-            document.getElementById("btn-en")?.classList.toggle("active", target === "en");
-            document.getElementById("btn-de")?.classList.toggle("active", target === "de");
+            document.getElementById("btn-en").classList.toggle("active", target === "en");
+            document.getElementById("btn-de").classList.toggle("active", target === "de");
             safeStorage.set("siteLang", target);
             dismissBanner();
             document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: target } }));
         }
 
         function dismissBanner() {
-            const banner = document.getElementById("lang-banner");
-            if (banner) banner.hidden = true;
+            document.getElementById("lang-banner").hidden = true;
         }
 
         (function initLang() {
             const saved = safeStorage.get("siteLang");
             if (saved && TRANSLATIONS[saved]) {
                 setLang(saved);
-                return;
-            }
-            if (navigator.language && navigator.language.toLowerCase().startsWith("de")) {
-                const banner = document.getElementById("lang-banner");
-                if (banner) banner.hidden = false;
+            } else if ((navigator.language || "").toLowerCase().startsWith("de")) {
+                document.getElementById("lang-banner").hidden = false;
             }
         })();
     </script>

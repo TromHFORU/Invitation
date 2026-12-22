@@ -4,7 +4,6 @@
   --ink: #1c1917; --text: #44403c; --text-soft: #57534e; --muted: #78716c;
   --line: #d6d3d1; --border: #e7e5e4; --dark: #18181b; --white: #fff;
   --display: "Instrument Serif", Georgia, serif;
-  --serif: Georgia, "Times New Roman", serif;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --content: 672px;
   --shadow: 0 12px 32px rgba(28, 25, 23, .06);
@@ -18,7 +17,7 @@ img, svg { max-width: 100%; }
 a { color: inherit; }
 
 /* Shared */
-.section-title { margin: 0; color: var(--accent); font: italic 400 clamp(30px, 5vw, 40px)/1.2 var(--serif); }
+.section-title { margin: 0; color: var(--accent); font: italic 400 clamp(30px, 5vw, 40px)/1.2 var(--display); }
 .heart-divider { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; width: 100%; max-width: 180px; margin: 24px auto 32px; }
 .heart-divider span { height: 1px; background: var(--line); }
 .divider-heart { width: 12px; height: 12px; color: var(--muted); fill: currentColor; }
@@ -61,10 +60,9 @@ a { color: inherit; }
 .welcome-section { padding: 60px 24px; text-align: center; }
 .welcome-content, .schedule-container { max-width: var(--content); margin: 0 auto; }
 .welcome-message { max-width: 620px; margin: 0 auto; color: var(--text); font-size: clamp(16px, 2vw, 20px); line-height: 1.8; }
-.welcome-message + .welcome-message { margin-top: 1.25em; }
 .schedule-section { padding: 48px 24px 65px; text-align: center; }
 .schedule-list { margin: 0; padding: 0; list-style: none; }
-.schedule-location { margin: 0; font: 400 clamp(23px, 5vw, 30px)/1.5 var(--serif); }
+.schedule-location { margin: 0; font: 400 clamp(23px, 5vw, 30px)/1.5 var(--display); }
 .location-link { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-left: 10px; vertical-align: middle; border: 1px solid var(--border); border-radius: 50%; color: var(--muted); }
 .location-link svg { width: 16px; height: 16px; }
 .location-link:hover { background: #f5f5f4; color: var(--accent); }
@@ -136,9 +134,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-
-/* Headings in the display font, as in the mobile design */
-.section-title, .schedule-location { font-family: var(--display); }
 
 /* Mobile: curved hero, compact spacing, wave above RSVP */
 @media (max-width: 600px) {
