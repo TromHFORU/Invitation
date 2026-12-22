@@ -1,8 +1,8 @@
 "use strict";
 
 const CONFIG = {
-    hostEmail: "romanthapa074@gmail.com",
-    accessKey: "e0c15a27-1cc3-4a9e-be06-355b864db842",
+    hostEmail: "paulrakshyawedding@gmail.com",
+    accessKey: "97927064-dea1-4968-bcf2-23a925a5202f",
     formEndpoint: "https://api.web3forms.com/submit",
     siteName: "Wedding of Rakshya & Paul",
     weddingDate: new Date(2027, 0, 15),
