@@ -127,7 +127,7 @@
                             </a>
                         </h3>
                         <p class="schedule-address">Schillerstraße 11A, 55116 Mainz</p>
-                        <p class="schedule-time"><strong data-i18n="scheduleLabel">Schedule:</strong> 15:00 – 22:00 ,  <span data-i18n="date">Friday, January 15, 2027</span></p>
+                        <p class="schedule-time"><strong data-i18n="scheduleLabel">Schedule:</strong> 15:00 – 22:00, <span data-i18n="date">Friday, January 15, 2027</span></p>
                     </li>
                 </ol>
             </div>
@@ -154,39 +154,70 @@
                         </div>
 
                         <div class="form-group" role="radiogroup" aria-labelledby="attending-label">
-                            <span class="group-label" id="attending-label" data-i18n="attendanceLabel">Will you be there?</span>
+                            <span class="group-label" id="attending-label" data-i18n="attendanceLabel">Will you be attending?</span>
                             <div class="radio-group">
                                 <label class="radio-option">
                                     <input type="radio" name="attending" value="yes" required>
-                                    <span data-i18n="attendingYes">Yes, I'll be there</span>
+                                    <span data-i18n="attendingYes">Yes</span>
                                 </label>
                                 <label class="radio-option">
                                     <input type="radio" name="attending" value="no">
-                                    <span data-i18n="attendingNo">No, sorry</span>
+                                    <span data-i18n="attendingNo">No</span>
                                 </label>
                             </div>
                         </div>
 
-                        <!-- Shown only when "Yes" is selected -->
+                        <!-- Shown only when attending -->
                         <div id="attending-details" class="attending-details hidden">
-                            <div class="guest-grid">
-                                <div class="form-group">
-                                    <label for="adult-guests">
-                                        <span data-i18n="adultsLabel">Adult guests</span>
-                                        <span class="field-hint" data-i18n="adultsHint">age 18+</span>
+
+                            <div class="form-group" role="radiogroup" aria-labelledby="bringing-label">
+                                <span class="group-label" id="bringing-label" data-i18n="bringingLabel">Are you bringing a partner or a family member?</span>
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="bringing" value="yes">
+                                        <span data-i18n="attendingYes">Yes</span>
                                     </label>
-                                    <input type="number" id="adult-guests" name="adults" min="1" max="10" value="1" inputmode="numeric">
-                                </div>
-                                <div class="form-group">
-                                    <label for="child-guests">
-                                        <span data-i18n="childrenLabel">Child guests</span>
-                                        <span class="field-hint" data-i18n="childrenHint">up to age 17</span>
+                                    <label class="radio-option">
+                                        <input type="radio" name="bringing" value="no">
+                                        <span data-i18n="attendingNo">No</span>
                                     </label>
-                                    <input type="number" id="child-guests" name="children" min="0" max="10" value="0" inputmode="numeric">
                                 </div>
                             </div>
 
-                            <div class="form-group">
+                            <!-- Shown only when bringing someone -->
+                            <div id="bringing-details" class="bringing-details hidden">
+                                <div class="form-group" role="group" aria-labelledby="guest-type-label">
+                                    <span class="group-label" id="guest-type-label" data-i18n="guestTypeLabel">Select all that apply</span>
+                                    <div class="radio-group">
+                                        <label class="radio-option">
+                                            <input type="checkbox" id="guest-adult" name="guest_adult">
+                                            <span data-i18n="guestAdult">Adult (18+)</span>
+                                        </label>
+                                        <label class="radio-option">
+                                            <input type="checkbox" id="guest-child" name="guest_child">
+                                            <span data-i18n="guestChild">Child</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Shown only when Adult is selected -->
+                                <div id="adult-group" class="bringing-details hidden">
+                                    <div class="form-group">
+                                        <label for="adult-count" data-i18n="adultCountLabel">Number of guests (excluding you)</label>
+                                        <input type="number" id="adult-count" name="adult_count" min="1" max="4" step="1" value="1" inputmode="numeric">
+                                    </div>
+                                    <!-- One name field per guest, created by script.js -->
+                                    <div id="adult-names" class="bringing-details"></div>
+                                </div>
+
+                                <!-- Shown only when Child is selected -->
+                                <div id="child-group" class="form-group hidden">
+                                    <label for="child-count" data-i18n="childCountLabel">Total children</label>
+                                    <input type="number" id="child-count" name="child_count" min="1" max="4" step="1" value="1" inputmode="numeric">
+                                </div>
+                            </div>
+
+                            <!-- <div class="form-group">
                                 <label for="meal-preference" data-i18n="mealLabel">Meal preference</label>
                                 <select id="meal-preference" name="meal">
                                     <option value="" disabled selected data-i18n="mealPlaceholder">Please select…</option>
@@ -194,7 +225,32 @@
                                     <option value="vegetarian" data-i18n="mealVegetarian">Vegetarian</option>
                                     <option value="vegan" data-i18n="mealVegan">Vegan</option>
                                 </select>
+                            </div> -->
+
+                            <div class="form-group" role="radiogroup" aria-labelledby="allergy-label">
+                                <span class="group-label" id="allergy-label" data-i18n="allergyLabel">Do you have any food allergies, sensitivities or dietary restrictions?</span>
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="allergies" value="yes">
+                                        <span data-i18n="attendingYes">Yes</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="allergies" value="no">
+                                        <span data-i18n="attendingNo">No</span>
+                                    </label>
+                                </div>
                             </div>
+
+                            <!-- Shown only when allergies/restrictions = Yes -->
+                            <div id="allergy-details" class="form-group hidden">
+                                <label for="allergy-text" data-i18n="allergyDetailsLabel">Please insert details</label>
+                                <textarea id="allergy-text" name="allergy_details" rows="2" maxlength="300"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="remarks" data-i18n="remarksLabel">Add any extra details here (optional)</label>
+                            <textarea id="remarks" name="remarks" rows="3" maxlength="500"></textarea>
                         </div>
 
                         <button type="submit" class="rsvp-submit" data-i18n="submitBtn">Submit</button>
@@ -241,13 +297,18 @@
                 rsvpPrompt: "Please let us know if you'll be there and who you're bringing.",
                 nameLabel: "Your Name",
                 namePlaceholder: "First and last name",
-                attendanceLabel: "Will you be there?",
-                attendingYes: "Yes, I'll be there",
-                attendingNo: "No, sorry",
-                adultsLabel: "Adult guests",
-                adultsHint: "age 18+",
-                childrenLabel: "Child guests",
-                childrenHint: "up to age 17",
+                attendanceLabel: "Will you be attending?",
+                attendingYes: "Yes",
+                attendingNo: "No",
+                remarksLabel: "Add any extra details here (optional)",
+                allergyLabel: "Do you have any food allergies, sensitivities or dietary restrictions?",
+                allergyDetailsLabel: "Please insert details",
+                bringingLabel: "Are you bringing a partner or a family member?",
+                guestTypeLabel: "Select all that apply",
+                guestAdult: "Adult (18+)",
+                guestChild: "Child",
+                adultCountLabel: "Number of guests (excluding you)",
+                childCountLabel: "Total children",
                 mealLabel: "Meal preference",
                 mealPlaceholder: "Please select…",
                 mealNone: "No preference",
@@ -276,13 +337,18 @@
                 rsvpPrompt: "Bitte gebt uns Bescheid, ob ihr dabei seid und wen ihr mitbringt.",
                 nameLabel: "Dein Name",
                 namePlaceholder: "Vor- und Nachname",
-                attendanceLabel: "Bist du dabei?",
-                attendingYes: "Ja, ich bin dabei",
-                attendingNo: "Nein, leider nicht",
-                adultsLabel: "Erwachsene",
-                adultsHint: "ab 18 Jahren",
-                childrenLabel: "Kinder",
-                childrenHint: "bis 17 Jahre",
+                attendanceLabel: "Wirst du teilnehmen?",
+                attendingYes: "Ja",
+                attendingNo: "Nein",
+                remarksLabel: "Weitere Anmerkungen hier eintragen (optional)",
+                allergyLabel: "Hast du Nahrungsmittelallergien, -unverträglichkeiten oder Ernährungseinschränkungen?",
+                allergyDetailsLabel: "Bitte Details angeben",
+                bringingLabel: "Bringst du eine Begleitung oder ein Familienmitglied mit?",
+                guestTypeLabel: "Zutreffendes auswählen",
+                guestAdult: "Erwachsene(r) (ab 18)",
+                guestChild: "Kind",
+                adultCountLabel: "Anzahl der Gäste (ohne dich)",
+                childCountLabel: "Kinder insgesamt",
                 mealLabel: "Essenswunsch",
                 mealPlaceholder: "Bitte wählen…",
                 mealNone: "Keine Präferenz",

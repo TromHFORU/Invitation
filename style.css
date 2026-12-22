@@ -76,8 +76,8 @@ a { color: inherit; }
 .rsvp-container { max-width: 840px; margin: 0 auto; text-align: center; }
 .rsvp-intro { max-width: 560px; margin: 0 auto 40px; color: var(--text); font-size: clamp(16px, 2vw, 19px); line-height: 1.6; }
 .rsvp-card { padding: 40px; background: var(--white); border: 1px solid #f0ebe6; border-radius: 20px; box-shadow: var(--shadow); text-align: left; }
-.rsvp-form, .attending-details { display: flex; flex-direction: column; gap: 24px; }
-.attending-details.hidden { display: none; }
+.rsvp-form, .attending-details, .bringing-details { display: flex; flex-direction: column; gap: 24px; }
+.rsvp-form .hidden { display: none; }
 .form-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .form-group label, .group-label { font-weight: 500; }
 .field-hint { margin-left: 6px; color: var(--muted); font-weight: 400; }
@@ -86,7 +86,7 @@ a { color: inherit; }
 .rsvp-form input:focus, .rsvp-form select:focus { border-color: var(--dark); }
 .rsvp-form select { padding-right: 44px; appearance: none; -webkit-appearance: none; cursor: pointer; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center / 14px; }
 .rsvp-form select option { color: var(--ink); }
-.radio-group, .guest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.radio-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .radio-group .radio-option { position: relative; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; text-align: center; cursor: pointer; }
 .radio-group .radio-option:has(:checked) { color: var(--white); background: var(--dark); border-color: var(--dark); }
 .radio-option:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -129,7 +129,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .rsvp-section { padding-inline: 16px; }
   .rsvp-section::before { width: 110px; height: 280px; opacity: .3; }
   .rsvp-card { padding: 28px 18px; }
-  .guest-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 360px) { .radio-group { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
